@@ -299,6 +299,7 @@ public sealed partial class FenetrePilou
 
         ChoixAPlat(m, "Taille", new[] { ("Petit", 0.75), ("Normal", 1.0), ("Grand", 1.3) }, _reglages.Taille,
             v => { _reglages.Taille = v; AppliquerTaille(); });
+        ChoixAPlat(m, "Taille de la bulle", Placement.CransBulle, _reglages.TailleBulle ?? Placement.DefautBulle, v => { _reglages.TailleBulle = v; AppliquerTaille(); Bulle(_vivantes, Epoque); });
         var fin = Case("Dessin fin", _reglages.DessinFin, v =>
         {
             _reglages.DessinFin = v;

@@ -110,6 +110,13 @@ Dernière mise à jour : 28 novembre 2026.
 
 ## En cours
 
+- **Taille de la bulle** (branche `claude/taille-bulle`, demande d'Antoine du 30 novembre) : la bulle ne suit plus la
+  taille de Pilou (petit Pilou ou dessin fin la faisaient passer sous le plancher de lisibilité : texte des sessions
+  illisible sur le PC d'Antoine). Réglage « Taille de la bulle » (normale par défaut, grande, très grande), en pixels
+  entiers à toutes les échelles ; même « normale » passe le plancher. Vaut pour toutes les bulles de Pilou sur le
+  bureau. Testé (tests, neuf combinaisons filmées dans l'exe d'essai à 100 %). Pas fait : la bulle flottante d'Android,
+  la bulle de l'ami en visite (`FenetreInvite`).
+
 - **Le théâtre des campagnes** (PR #95 fusionnée ; docs/SCENES.md) : la lecture de l'Aventure
   devient une scène vivante. Fait et testé : le moteur commun (référence Python, C#, Java, qui retombent sur les mêmes
   pixels), le mini-Pilou de scène (taille M), 13 acteurs et effets, les six scènes du prologue (acteurs et réactions aux

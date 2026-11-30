@@ -686,7 +686,7 @@ public sealed partial class FenetrePilou
         {
             double k = (t - f.Ne) / Flottants.Vie;
             double y = f.Y - k * Flottants.Montee;
-            if (Flottants.Placer(f.X, y, f.Texte.Width, f.Texte.Height, obstacles, (1 - k) * Flottants.Montee) is not { } p)
+            if (Flottants.Placer(f.X, y, f.Texte.Width, f.Texte.Height, obstacles, (1 - k) * Flottants.Montee, -_decalage / K) is not { } p)
             {
                 f.Ne = t;
                 f.Texte.Opacity = 0;
