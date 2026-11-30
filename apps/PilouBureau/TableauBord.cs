@@ -36,7 +36,8 @@ public static class TableauBord
 
         // 1. Sessions : celles qui attendent, puis au travail (Statut.Lignes les range déjà ainsi). Les finies n'attendent rien.
         var actives = sessions.Where(s => s.Ton is Ton.Attente or Ton.Travail).ToList();
-        Plafonner(l, actives.Select(s => new LigneBord(SectionBord.Sessions, s.Signe, s.Libelle, s.Texte, s.Ton)).ToList(),
+        // Une session qui attend : son nom seul, le signe (! autorisation, ? question) et l'orange disent l'attente.
+        Plafonner(l, actives.Select(s => new LigneBord(SectionBord.Sessions, s.Signe, s.Libelle, s.Ton == Ton.Attente ? "" : s.Texte, s.Ton)).ToList(),
             MaxSessions, n => $"+ {n} session{S(n)}");
 
         // 2. Erreurs du fichier actif.

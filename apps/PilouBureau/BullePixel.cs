@@ -74,6 +74,9 @@ public sealed class LignePixel : Panel
 
     public double NomMin { get; set; } = NomMinTexte;
 
+    // Le nom d'abord (bulle de travail) : l'état se coupe en premier ; le nom ne se coupe que s'il ne tient pas seul.
+    public bool NomDAbord { get; set; }
+
     private FrameworkElement? _signe, _nom, _etat;
 
     public FrameworkElement? Signe { get => _signe; set => Poser(ref _signe, value); }
@@ -99,7 +102,7 @@ public sealed class LignePixel : Panel
         if (!double.IsInfinity(dispo.Width) && _wSigne + _wNom + _wEtat > dispo.Width)
         {
             double reste = Math.Max(0, dispo.Width - _wSigne);
-            _wNom = Math.Max(Math.Min(_wNom, NomMin), reste - _wEtat);
+            _wNom = NomDAbord ? Math.Min(_wNom, reste) : Math.Max(Math.Min(_wNom, NomMin), reste - _wEtat);
             _wEtat = Math.Max(0, reste - _wNom);
             _nom?.Measure(new Size(_wNom, double.PositiveInfinity));
             _etat?.Measure(new Size(_wEtat, double.PositiveInfinity));

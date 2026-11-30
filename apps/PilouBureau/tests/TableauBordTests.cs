@@ -33,6 +33,16 @@ public class TableauBordTests
     }
 
     [Fact]
+    public void Session_qui_attend_son_nom_seul()
+    {
+        // Le signe (! ou ?) et l'orange disent l'attente : toute la largeur va au nom (Antoine, 30 novembre 2026).
+        var l = TableauBord.Composer(new[] { S("Claude · refonte complète du tunnel de paiement", Ton.Attente), S("api", Ton.Travail) },
+            null, true, false, Array.Empty<NonLu>(), null, T);
+        Assert.Equal(("Claude · refonte complète du tunnel de paiement", ""), (l[0].Nom, l[0].Texte));
+        Assert.Equal(("api", "réfléchit"), (l[1].Nom, l[1].Texte));
+    }
+
+    [Fact]
     public void Plafonds_et_plus_n()
     {
         var sessions = Enumerable.Range(0, 5).Select(i => S($"s{i}", Ton.Travail)).ToList();
