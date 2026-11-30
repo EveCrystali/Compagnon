@@ -60,8 +60,8 @@ public class ModeTravailTests
     [Fact]
     public void EncartDuBureau()
     {
-        Assert.StartsWith(ModeTravail.Signe, ModeTravail.LigneNiveau(12, 3501, 3600));
-        Assert.Contains("niv 12 · 3501/3600 xp", ModeTravail.LigneNiveau(12, 3501, 3600));
+        Assert.StartsWith(ModeTravail.Signe, ModeTravail.LigneNiveau(12, 489, 575));
+        Assert.Contains("niv 12 · 489/575 xp", ModeTravail.LigneNiveau(12, 489, 575)); // le compteur du bandeau
         Assert.Equal(new[] { "complet", "travail" }, PlanMenu.ChoixBureau.Select(c => c.Valeur));
         Assert.Equal(ModeTravail.Valeurs, PlanMenu.ChoixBureau.Select(c => c.Valeur));
     }

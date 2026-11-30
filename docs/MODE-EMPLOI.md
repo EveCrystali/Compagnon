@@ -10,6 +10,7 @@ où trouver chaque chose, si l'envie te prend. Sur le PC, tout passe par deux ge
 
 ```
 [niveau · XP · pièces d'or]        → la boutique
+[ pêcher ] [ cuisiner ] [ au hasard ] [ travail : oui / non ]   ← raccourcis, un clic
  EN CE MOMENT                      (seulement si quelque chose se passe : il t'attend, il est en expédition…)
 ♥ Prendre soin   ✉ Aventure…   ⚔ Expédition ▸   ► Jouer ▸   📖 Journal…
 ◐ Apparence ▸   ◎ Il se montre ▸   ◌ Il se cache ▸   ★ Progrès ▸   ⇄ Amis et appareils ▸   ⚙ Réglages ▸
@@ -32,6 +33,8 @@ Sur le téléphone : touche-le sur l'Accueil.
 
 ## Jouer
 
+- **Le plus court** : la rangée de raccourcis, juste sous le bandeau du menu. Un clic lance la pêche, la cuisine ou un
+  petit jeu au hasard. Un jeu pas encore ouvert est grisé avec son niveau (« NIV 4 »).
 - **► Jouer ▸** : un petit jeu au hasard, **Défense du bureau** (dès le niveau 5 : une bande de l'écran devient un
   jeu de tir, Échap pour quitter), **Pêcher** (niveau 2 : clique sur le bouchon quand ça mord), **Cuisiner**
   (niveau 4, avec ce que tu as pêché).
@@ -67,7 +70,7 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 
 | Tu veux… | Où |
 |---|---|
-| qu'il ne montre que le travail | ◎ Il se montre ▸ Pilou au bureau : travail (▣ dans l'encart du survol) |
+| qu'il ne montre que le travail | ◎ Il se montre ▸ Pilou au bureau : travail (⚒ dans l'encart du survol, mallette pleine dans la rangée de raccourcis) |
 | qu'il parle moins | ◎ Il se montre ▸ Il me parle : peu, normalement, jamais |
 | une bulle plus petite | ◎ Il se montre ▸ Bulle : compacte, ou seulement quand on t'attend |
 | une bulle plus lisible | ◐ Apparence ▸ Taille de la bulle : grande ou très grande, quelle que soit la taille de Pilou |

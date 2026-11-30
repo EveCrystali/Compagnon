@@ -101,10 +101,11 @@ Dernière mise à jour : 28 novembre 2026.
   s'installe ; clic gauche, clic droit ; l'Aventure), jamais pendant la saisie, une seule fois ; sur Android, une ligne
   discrète sur l'Accueil, qui part à la première caresse. Page joueur [MODE-EMPLOI.md](MODE-EMPLOI.md), rangée comme
   le menu, liée du README et de *Réglages ▸ Mode d'emploi…*. Film : `docs/maquettes/premiere-minute/`.
-- **Pilou au bureau : complet / travail** (Windows, `ModeTravail.cs`) : en travail, l'encart du survol ne montre que
-  le travail (niveau en une ligne, sessions, activité et métier) et seuls les signaux de travail font bulle ou son ; le
-  reste attend. Pas encore sur Android. La bouderie au survol est dite par Pilou, sans chiffre (« hmpf. je boude un
-  peu, ça va passer »).
+- **Bandeau mince et mode travail** (Windows) : le bandeau de la tête du menu et de l'encart du survol tient en deux
+  lignes (environ 50 px au lieu de près de 100), l'encart suit le thème en police pixel, un seul compteur d'XP. Sous le
+  bandeau, une rangée de raccourcis : pêcher, cuisiner, au hasard, travail. « Pilou au bureau : complet / travail »
+  (`ModeTravail.cs`) : en travail, l'encart ne montre que le travail et seuls les signaux de travail font bulle ou
+  son ; le reste attend. La bouderie au survol est dite par Pilou, sans chiffre. Pas encore sur Android.
 - **Menu clic droit « Sept portes »** (Windows, docs/AUDIT-MENU.md) : 14 lignes stables au premier niveau au lieu de 39
   (sept portes par intention, un signe de forme chacune), une zone « En ce moment » de deux lignes au plus, titres de
   section, rond pour les choix exclusifs et carré pour les cases. Rien n'est perdu (table ancien → nouveau dans la PR).

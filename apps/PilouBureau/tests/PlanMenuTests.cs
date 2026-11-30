@@ -99,3 +99,44 @@ public class PlanMenuMusiqueTests
         Assert.Contains(new Reglages().Musique, PlanMenu.ChoixMusique.Select(c => c.Valeur)); // le défaut est un choix du menu
     }
 }
+
+// La rangée de raccourcis sous le bandeau (Antoine, 30 novembre 2026) : un raccourci, pas un déménagement.
+public class PlanMenuRaccourcisTests
+{
+    [Fact]
+    public void QuatreRaccourcisDansLOrdre()
+    {
+        Assert.Equal(new[] { PlanMenu.Raccourci.Pecher, PlanMenu.Raccourci.Cuisiner, PlanMenu.Raccourci.Hasard, PlanMenu.Raccourci.Travail },
+            PlanMenu.Raccourcis);
+        Assert.Equal(new[] { "PÊCHER", "CUISINER", "AU HASARD", "TRAVAIL : NON" }, PlanMenu.Raccourcis.Select(r => PlanMenu.Libelle(r)));
+        // Libellés en capitales seulement : la taille « petit » leur est réservée (docs/STYLE.md).
+        Assert.All(PlanMenu.Raccourcis, r => Assert.Equal(PlanMenu.Libelle(r).ToUpperInvariant(), PlanMenu.Libelle(r)));
+        // Toutes les icônes existent dans le jeu du guide de style.
+        Assert.All(new[] { "ui-peche", "ui-cuisine", "ui-hasard", "ui-travail", "ui-travail-creux" },
+            id => Assert.True(File.Exists(Path.Combine(Racine(), "assets", "sprites", id + ".txt")), id));
+    }
+
+    [Fact]
+    public void TravailDitSonEtatParLaFormeEtLeLibelle()
+    {
+        Assert.Equal("ui-travail", PlanMenu.Icone(PlanMenu.Raccourci.Travail, travail: true));     // mallette pleine
+        Assert.Equal("ui-travail-creux", PlanMenu.Icone(PlanMenu.Raccourci.Travail, travail: false)); // mallette creuse
+        Assert.Equal("TRAVAIL : OUI", PlanMenu.Libelle(PlanMenu.Raccourci.Travail, travail: true));
+        Assert.Equal("TRAVAIL : NON", PlanMenu.Libelle(PlanMenu.Raccourci.Travail, travail: false));
+        Assert.NotEqual(PlanMenu.Infobulle(PlanMenu.Raccourci.Travail, true), PlanMenu.Infobulle(PlanMenu.Raccourci.Travail, false));
+    }
+
+    [Fact]
+    public void JeuFermeDitSonNiveau()
+    {
+        Assert.Equal("NIV 2", PlanMenu.Libelle(PlanMenu.Raccourci.Pecher, niveauRequis: 2));
+        Assert.Equal("NIV 4", PlanMenu.Libelle(PlanMenu.Raccourci.Cuisiner, niveauRequis: 4));
+    }
+
+    private static string Racine()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (d is not null && !Directory.Exists(Path.Combine(d.FullName, "assets", "sprites"))) d = d.Parent;
+        return d?.FullName ?? throw new DirectoryNotFoundException("assets");
+    }
+}

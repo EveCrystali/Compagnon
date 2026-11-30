@@ -67,6 +67,20 @@
         </Setter>
     </Style>
 
+    <!-- Rangée de raccourcis (MenuRaccourcis.cs) : une entrée sans surbrillance de ligne ; chaque bouton a la sienne. -->
+    <Style x:Key="MenuRangeeStyle" TargetType="{x:Type MenuItem}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="StaysOpenOnClick" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type MenuItem}">
+                    <ContentPresenter ContentSource="Header" Margin="4,3,4,2" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="{x:Type MenuItem}" TargetType="{x:Type MenuItem}">
         <Setter Property="Foreground" Value="{DynamicResource MenuTexte}" />
         <Setter Property="FontFamily" Value="{StaticResource MenuPolice}" />

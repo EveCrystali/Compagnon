@@ -14,6 +14,7 @@ public sealed partial class FenetrePilou
     {
         menu.Items.Clear();
         menu.Items.Add(BandeauBoutique());
+        menu.Items.Add(RangeeRaccourcis(menu)); // pêcher, cuisiner, au hasard, travail (MenuRaccourcis.cs)
 
         var moments = MomentsMaintenant();
         if (moments.Count > 0)

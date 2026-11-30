@@ -32,6 +32,7 @@ public sealed partial class FenetrePilou
 
     // ---- L'encart du survol
 
+    private static readonly Brush PaleClair = Pinceau("#57606a");
     private TextePixel? _infoNiveau;
     private StackPanel? _infoTravail;
 
@@ -42,7 +43,7 @@ public sealed partial class FenetrePilou
     {
         bool sombre = _sombre || BulleSombre;
         var texte = sombre ? Bandeau.ArgentClair : Bandeau.Encre;
-        var pale = sombre ? Bandeau.Argent : StylePixel.Eteint;
+        var pale = sombre ? Bandeau.Argent : PaleClair; // gris foncé du menu clair : contraste suffisant sur crème
         if (_infoNiveau is null)
         {
             _infoNiveau = StylePixel.Texte("", texte, StylePixel.Corps, true);
@@ -67,7 +68,8 @@ public sealed partial class FenetrePilou
             return;
         }
         _infoHumeur!.Visibility = Visibility.Collapsed; // la bouderie compte toujours, elle n'est plus dite au survol
-        _infoNiveau.Texte = _encartSansBandeau ? ModeTravail.Signe + " au bureau" : ModeTravail.LigneNiveau(n, xp, suivant);
+        var (dans, sur) = ProgressionBandeau.Niveau((int)xp, Profil.XpPourNiveau(n), Profil.XpPourNiveau(n + 1));
+        _infoNiveau.Texte = _encartSansBandeau ? ModeTravail.Signe + " au bureau" : ModeTravail.LigneNiveau(n, dans, sur);
         _infoTravail.Children.Clear();
         TextePixel Ligne(string t, Brush c, bool gras = false)
         {

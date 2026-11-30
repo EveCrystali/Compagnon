@@ -1,0 +1,31 @@
+# icône d'interface (docs/STYLE.md) : hasard
+id: ui-hasard
+slot: objet
+ancre: aucun
+decalage: 0 0
+palette: a=#1c2128
+images:
+........................
+........................
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aa....aaaaaaaaaaaaaa..
+..aa....aaaaaaaaaaaaaa..
+..aa....aaaaaaaaaaaaaa..
+..aa....aaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaa....aaaaaaaa..
+..aaaaaaaa....aaaaaaaa..
+..aaaaaaaa....aaaaaaaa..
+..aaaaaaaa....aaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaa....aa..
+..aaaaaaaaaaaaaa....aa..
+..aaaaaaaaaaaaaa....aa..
+..aaaaaaaaaaaaaa....aa..
+..aaaaaaaaaaaaaaaaaaaa..
+..aaaaaaaaaaaaaaaaaaaa..
+........................
+........................

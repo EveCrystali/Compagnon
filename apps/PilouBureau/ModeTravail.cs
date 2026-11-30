@@ -43,10 +43,12 @@ public static class ModeTravail
     // ---- L'encart du survol
 
     // Le petit signe de forme qui dit, dans l'encart, que le mode travail est actif.
-    public const string Signe = "▣";
+    // « ⚒ » (outils) : il a son dessin dans la police pixel (signe-outil) ; « ▣ » y serait un cadenas, qui dirait « fermé ».
+    public const string Signe = "⚒";
 
-    // En mode travail, le bandeau se réduit à une ligne : le niveau et l'XP.
-    public static string LigneNiveau(int niveau, long xp, long suivant) => $"{Signe} au bureau · niv {niveau} · {xp}/{suivant} xp";
+    // En mode travail, le bandeau se réduit à une ligne : le niveau et l'XP du niveau (le même compteur que le bandeau :
+    // « 489/575 », pas l'XP totale).
+    public static string LigneNiveau(int niveau, int dans, int sur) => $"{Signe} au bureau · niv {niveau} · {dans}/{sur} xp";
 
     // Aucune session ni activité : l'encart tient en une ligne courte.
     public const string RienEnCours = "rien en cours";
