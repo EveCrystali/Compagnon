@@ -63,8 +63,8 @@ public sealed partial class FenetrePilou
         var c = Couleurs;
         Brush teinte = l.Ton == Ton.Attente ? c.Orange : c.Bleu;
         var ligne = LigneBulle(l.Signe, teinte, l.Nom, l.Texte, l.Ton == Ton.Attente ? c.Orange : c.Pale, l.Ton == Ton.Attente);
-        // Une erreur : le fichier et la ligne restent entiers, c'est le message qui se coupe.
-        if (l.Section == SectionBord.Erreurs && ligne is LignePixel p) p.NomMin = double.PositiveInfinity;
+        // Le nom passe avant l'état : la session (pas « Bash · 47 s »), le fichier et la ligne (pas le message).
+        if (ligne is LignePixel p) p.NomDAbord = true;
         return ligne;
     }
 }
