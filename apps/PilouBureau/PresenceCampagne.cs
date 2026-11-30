@@ -97,7 +97,7 @@ public sealed partial class FenetrePilou
         var ouverte = _fenetreAventure is { IsVisible: true } f && f.WindowState != WindowState.Minimized;
         var ctx = new Aventure.Contexte(ouverte, Amis.Calme(DateTime.Now.Hour, _reglages.CalmeDebut, _reglages.CalmeFin) && !_demo,
             _discret || Maintenant < _cacheJusque, EnExpedition || _visites.Sortie is not null, _campPret && (Maintenant > 6000 || _essaiCamp is not null),
-            _reglages.AnnonceAventure == "signe");
+            _reglages.AnnonceAventure == "signe" || EnModeTravail);
         _retour = Aventure.Evaluer(CarnetCamp, e, _essaiCamp is not null ? _essaiAnnoncee : _reglages.CampagneAnnoncee, ctx);
         switch (_retour.Geste)
         {

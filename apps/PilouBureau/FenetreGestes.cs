@@ -29,6 +29,8 @@ public sealed partial class FenetrePilou
 
     // Tu tapes en ce moment (au-delà de l'animation clavier, aucune autre réaction ne part).
     private bool EnSaisie => Vivacite.EnSaisie(_frappes.Silence(Maintenant), _crochet is not null, _inactif);
+    // Pendant la saisie, ou en mode travail : ce qui est cosmétique attend (petits mots, saynètes, jeux, sons spontanés).
+    private bool Retenu => ModeTravail.Retenu(EnSaisie, EnModeTravail);
 
     // Tu travailles (frappe ou souris récente, appli de travail au premier plan) : il bouge moins.
     private bool AuTravail => Vivacite.AuTravail(_inactif, _activite);
@@ -37,7 +39,7 @@ public sealed partial class FenetrePilou
     private void DireSpontane(string texte, double ms)
     {
         // Visite guidée : il ne dit que son texte ; en route pour sa campagne : il est occupé, il ne commente rien.
-        if (!_demo && !CampagneOccupe && Dosage.Tenter(Maintenant, EnSaisie)) Dire(texte, ms);
+        if (!_demo && !CampagneOccupe && Dosage.Tenter(Maintenant, Retenu)) Dire(texte, ms);
     }
 
     private void DemarrerGestes()

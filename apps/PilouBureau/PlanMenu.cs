@@ -83,6 +83,13 @@ public static class PlanMenu
 
     // « Il se montre ▸ Musique », juste sous Sons : les niveaux de Musique.Niveaux, dits au féminin (« la musique »).
     public const string TitreMusique = "Musique";
+
+    // « Il se montre ▸ Pilou au bureau », tout en haut (ModeTravail.cs).
+    public const string TitreBureau = "Pilou au bureau";
+    public static readonly IReadOnlyList<(string Nom, string Valeur)> ChoixBureau = new[]
+    {
+        ("Complet : toute sa petite vie", "complet"), ("Travail : seulement le travail", "travail"),
+    };
     public static readonly IReadOnlyList<(string Nom, string Valeur)> ChoixMusique = new[]
     {
         ("Aucune", "aucune"), ("Discrète", "discrete"), ("Normale", "normale"),

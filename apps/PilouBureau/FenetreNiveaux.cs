@@ -116,7 +116,7 @@ public sealed partial class FenetrePilou
     // saisie, elle attend que le clavier se taise.
     private void AnnoncerScene(double t)
     {
-        if (_sceneAAnnoncer == 0 || t < _sceneDes || EnSaisie) return;
+        if (_sceneAAnnoncer == 0 || t < _sceneDes || Retenu) return;
         int stade = _sceneAAnnoncer;
         _sceneAAnnoncer = 0;
         // Déjà vue ailleurs (un autre PC, le téléphone) : son choix est connu, on ne la réannonce pas (elle reste au Carnet).

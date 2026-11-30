@@ -66,6 +66,7 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 
 | Tu veux… | Où |
 |---|---|
+| qu'il ne montre que le travail | ◎ Il se montre ▸ Pilou au bureau : travail (▣ dans l'encart du survol) |
 | qu'il parle moins | ◎ Il se montre ▸ Il me parle : peu, normalement, jamais |
 | une bulle plus petite | ◎ Il se montre ▸ Bulle : compacte, ou seulement quand on t'attend |
 | moins de mouvement | ◎ Il se montre ▸ Il bouge (promenade, regard, petits jeux, petits gestes) |
@@ -75,6 +76,12 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 | l'arrêter | ⏻ Quitter (il revient à la prochaine session) |
 
 Il ne parle jamais pendant que tu tapes, et ce qui compte vraiment (une IA qui t'attend) passe toujours.
+
+**Pilou au bureau : travail.** Au survol, il ne montre plus que le travail : ses sessions d'IA et d'éditeur (laquelle
+attend, laquelle a fini), ton activité et son métier. Une IA qui attend, un éditeur, GitHub, ton mail et ton agenda
+passent toujours, tout de suite. Le reste (petits mots, soins, boutique, quêtes, paliers, retour d'aventure) ne fait ni
+bulle ni son : ça t'attend dans « En ce moment » du menu et dans le journal, sans rafale quand tu reviens en
+« complet ». Ce que tu lui demandes toi-même (un clic, une entrée du menu) répond toujours.
 
 ## Téléphone, autres PC et amis
 

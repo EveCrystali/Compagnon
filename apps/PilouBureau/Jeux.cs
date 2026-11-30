@@ -241,6 +241,12 @@ public sealed partial class FenetrePilou
         if (nom.StartsWith("fenetre:")) EssaiFenetre(nom[8..]);
         // --essai=menu[:jouer|apparence/accessoire…][:clair|sombre][:moment] : le vrai menu clic droit ouvert (MenuEssai.cs).
         if (nom == "menu" || nom.StartsWith("menu:")) EssaiMenu(nom[4..]);
+        // --essai=bureau[:aucun] : le mode travail (en mémoire), pour l'encart ; « aucun » : la variante sans bandeau.
+        if (nom == "bureau" || nom.StartsWith("bureau:"))
+        {
+            _reglages.ModeBureau = ModeTravail.Travail;
+            _encartSansBandeau = nom.EndsWith(":aucun", StringComparison.Ordinal);
+        }
         // --essai=bienvenue (avec un dossier de données neuf) : la première minute en accéléré, pour la filmer.
         if (nom == "bienvenue") _bienvenueVite = 5;
         // --essai=visite:depart|arrivee|jeu|retour : une visite chez un ami « Léo », sans réseau.
@@ -346,19 +352,21 @@ public sealed partial class FenetrePilou
         {
             _infoBandeau = new Bandeau(compact: true);
             _infoTexte = new TextBlock { Margin = new Thickness(2, 4, 2, 0), FontSize = 11.5 };
-            var pile = new StackPanel();
-            pile.Children.Add(_infoBandeau);
-            pile.Children.Add(_infoTexte);
-            _infoBulle = new ToolTip { Content = pile, Padding = new Thickness(4) };
+            _infoPile = new StackPanel();
+            _infoPile.Children.Add(_infoBandeau);
+            _infoPile.Children.Add(_infoTexte);
+            _infoBulle = new ToolTip { Content = _infoPile, Padding = new Thickness(4) };
             _scene.ToolTip = _infoBulle;
         }
         _infoBandeau!.Mettre(n, _xpTotal, Bourse().Solde, Recompenses.Titre(n), Bandeau.ProchainesRangees(n, _xpTotal));
-        _infoTexte!.Text = $"{nom} · {_xpTotal}/{suivant} xp{activite}{HumeurSoins()}";
+        // Le reste selon le mode « Pilou au bureau » (ModeBureau.cs) : complet, nom, activité et humeur ; travail, le travail.
+        RemplirEncart(_infoPile!, nom, n, _xpTotal, suivant, activite);
     }
 
     private ToolTip? _infoBulle;
     private Bandeau? _infoBandeau;
     private TextBlock? _infoTexte;
+    private StackPanel? _infoPile;
 
     private void VerifierNiveau()
     {
@@ -369,7 +377,7 @@ public sealed partial class FenetrePilou
             Sons.Jouer(Son.Succes);
             Dire(ouvert.Count > 0 ? $"niveau {n} ! accès : {string.Join(", ", ouvert)}" : $"niveau {n} !", 5500);
             // Nouvelles rangées en boutique : une petite fenêtre « Voir en boutique ».
-            if (PilouBureau.Boutique.Debloques(_dernierNiveau, n).Count > 0) MontrerRangees(_dernierNiveau, n);
+            if (!EnModeTravail && PilouBureau.Boutique.Debloques(_dernierNiveau, n).Count > 0) MontrerRangees(_dernierNiveau, n);
             _nouveautesLu = -1e12;
             Flotter($"NIVEAU {n}", 1.6, new Point(TeteX - 50, TeteY - 70));
             Vecu(f => f.Nv = Math.Max(f.Nv, n));
@@ -455,7 +463,7 @@ public sealed partial class FenetrePilou
         if (!_reglages.Jeux || _jeuEnCours != Jeu.Aucun || t < _prochainJeu) return;
         if (expr is not Expr.Repos || _dortBureau || _inactif > 60_000 || _geste == Geste.SauteSouris || _attrape) return;
         // Pas en pleine saisie ni juste après une autre réaction : il repasse une minute plus tard.
-        if (!Dosage.Libre(t, EnSaisie))
+        if (!Dosage.Libre(t, Retenu))
         {
             _prochainJeu = t + 60_000;
             return;

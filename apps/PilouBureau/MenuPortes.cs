@@ -334,6 +334,7 @@ public sealed partial class FenetrePilou
     private MenuItem PorteSeMontre()
     {
         var m = Signe(new MenuItem { Header = PlanMenu.SeMontre.Titre }, PlanMenu.SeMontre.Signe);
+        ChoixAPlat(m, PlanMenu.TitreBureau, PlanMenu.ChoixBureau.ToArray(), _reglages.ModeBureau, v => _reglages.ModeBureau = v);
         ChoixAPlat(m, "Bulle", new[] { ("Détaillée", ModeBulle.Detaillee), ("Compacte (détail au survol)", ModeBulle.Compacte), ("Seulement quand on t'attend", ModeBulle.Masquee) },
             _reglages.Bulle, v => _reglages.Bulle = v);
         AvecPresence(e => ChoixAPlat(m, "Il me parle", new[] { ("Peu (un mot par jour)", "peu"), ("Normalement (trois mots par jour au plus)", "normal"), ("Jamais", "jamais") },

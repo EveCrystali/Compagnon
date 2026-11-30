@@ -69,6 +69,8 @@ public sealed class Reglages
     public bool TexteInstantane { get; set; }
     // Sons (docs/SONS.md) : « aucun » (par défaut, en attendant qu'Antoine tranche), « discrets » ou « normaux ».
     public string Sons { get; set; } = "normaux";
+    // « Pilou au bureau » : « complet » (toute sa vie, par défaut) ou « travail » (seulement le travail ; ModeTravail.cs).
+    public string ModeBureau { get; set; } = ModeTravail.Complet;
     public string Musique { get; set; } = "discrete";
     // Mise à jour automatique (dernière release du dépôt), vérifiée au démarrage puis chaque jour.
     public bool MiseAJourAuto { get; set; } = true;
