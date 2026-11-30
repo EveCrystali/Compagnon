@@ -92,17 +92,17 @@ public class PolicePixelTests
     [Fact]
     public void Le_j_ne_laisse_pas_plus_de_blanc_qu_un_i()
     {
-        foreach (var police in new[] { PolicePixel.Texte!, PolicePixel.Titre! })
+        foreach (var police in new[] { "texte", "titre", "moyenne", "moyenne-titre" }.Select(n => PolicePixel.Ressource(n)!))
             foreach (char c in "aeéouàdnstxzr")
                 Assert.True(Blanc(police, c, 'i') == Blanc(police, c, 'j'), $"« {c}j » ({police.Ligne})");
     }
 
-    // Colonnes vides entre la lettre a et l'œil de la lettre b (rangées 5 à 10, sans point ni crochet).
+    // Colonnes vides entre la lettre a et l'œil de la lettre b (de la rangée du haut du x à la ligne de base, sans point ni crochet).
     private static int Blanc(PolicePixel p, char a, char b)
     {
         var seul = p.Pixels(new[] { a.ToString() }).ToHashSet();
         int droite = seul.Max(q => q.X);
-        int gauche = p.Pixels(new[] { $"{a}{b}" }).Where(q => !seul.Contains(q) && q.Y >= 5 && q.Y <= 10).Min(q => q.X);
+        int gauche = p.Pixels(new[] { $"{a}{b}" }).Where(q => !seul.Contains(q) && q.Y >= p.GlypheDe('x')!.Haut && q.Y <= p.Base).Min(q => q.X);
         return gauche - droite - 1;
     }
 
@@ -111,7 +111,7 @@ public class PolicePixelTests
     [Fact]
     public void Aucune_lettre_n_est_un_pave()
     {
-        foreach (var nom in new[] { "texte", "titre", "texte2x", "titre2x" })
+        foreach (var nom in new[] { "texte", "titre", "texte2x", "titre2x", "moyenne", "moyenne-titre", "moyenne2x", "moyenne-titre2x" })
         {
             var p = PolicePixel.Ressource(nom)!;
             for (int c = 0x21; c < 0x2000; c++)

@@ -32,7 +32,7 @@ public final class PolicePixel {
 
     private final Map<Integer, Glyphe> glyphes = new HashMap<>();
     private final Map<Long, Integer> crenage = new HashMap<>();
-    public int echelle = 1, hauteur = 12, ligne = 12, chasse = 1, inconnu = 6;
+    public int echelle = 1, hauteur = 12, ligne = 12, chasse = 1, inconnu = 6, base = 10;
 
     private static final String AVANT_FINE = "!?;:»›", APRES_FINE = "«‹";
     private static final String INSECABLE_AVANT = AVANT_FINE + "  …,.", INSECABLE_APRES = APRES_FINE + "  ";
@@ -63,6 +63,7 @@ public final class PolicePixel {
                     case "ligne": p.ligne = v; break;
                     case "chasse": p.chasse = v; break;
                     case "inconnu": p.inconnu = v; break;
+                    case "base": p.base = v; break;
                     default: break;
                 }
             }

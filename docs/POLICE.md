@@ -61,6 +61,30 @@ Tout se compte en points de code et en pixels de la grille 1× (le dessin fin a 
    ponctuation.
 4. **Lignes max** : la dernière finit par « … ».
 
+## La police « moyenne »
+
+Un cran entre la « texte » à 1 pixel (hauteur d'x 5 px) et à 2 pixels (10 px) : en pixels nets, rien n'existe entre les
+deux, et le dessin fin n'y change rien (même dessin, mêmes chasses). La « moyenne » est dessinée exprès, à la main,
+dans `outils/sprites/police_moyenne.py` : même voix, plus grande.
+
+```
+rangée  0-1   accents des capitales      2  vide
+        3-12  capitales (10), chiffres, hampes (b d f h k l)
+        3-4   accents des minuscules     5  vide
+        6-12  œil des minuscules (7) ── ligne de base sous la rangée 12
+        13-15 jambages (g j p q y), virgule, cédille
+```
+
+- Capitales et chiffres 6 de large (I 3, L 5, M T V W Y 7, Œ Æ 9), minuscules 5 (i 1, j l 2, f r t 4, m w 7) ;
+  espace 3, interligne 16. Traits d'un pixel, ponctuation comprise.
+- Accents composés et cédille comme la « texte » ; les signes de Pilou (♥ ✓ → ☁ ¤…) sont ceux de la « texte », posés
+  sur la même ligne de base. Le crénage reprend ses règles, crochet du j compris.
+- Fichiers : `assets/police/moyenne.txt`, `moyenne-titre.txt` (gras) et leurs dessins fins `…2x.txt` ; l'en-tête dit
+  aussi la rangée de la ligne de base (`base`), lue par le PC et Android. Même mise en page, même référence partagée
+  (`police-reference.txt`), mêmes tests (densité, crochet du j) que la « texte ».
+- **Sert à** : la bulle du bureau, cran « normale » (7 px de hauteur d'x à 100 %). Elle servira sans doute aux lignes
+  secondaires des fenêtres : à décider avec le pilote, nulle part ailleurs pour l'instant.
+
 ## La taille à l'écran
 
 Un pixel de police tombe toujours sur un nombre entier de pixels de l'écran : le plus proche de la taille voulue
