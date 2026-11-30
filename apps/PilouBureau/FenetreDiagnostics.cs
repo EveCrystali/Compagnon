@@ -65,19 +65,7 @@ public sealed partial class FenetrePilou
         if (_diagAnnonce is { } a && Maintenant < _diagJusque)
         {
             var teinte = a.Ton == TonDiagnostics.Erreurs ? c.Orange : c.Bleu;
-            var tb = new TextBlock
-            {
-                FontFamily = new FontFamily("Segoe UI"),
-                FontSize = 12.5,
-                Foreground = c.Texte,
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                MaxWidth = 300,
-                Margin = new Thickness(0, 1, 0, 1),
-            };
-            tb.Inlines.Add(new Run(a.Signe) { Foreground = teinte, FontWeight = FontWeights.Bold, FontFamily = new FontFamily("Segoe UI Symbol") });
-            tb.Inlines.Add(new Run(" "));
-            tb.Inlines.Add(new Run(a.Texte) { Foreground = teinte, FontWeight = FontWeights.SemiBold });
-            return tb;
+            return LigneBulle(a.Signe, teinte, "", a.Texte, teinte, texteGras: true);
         }
         if (_survol && _diagActifs && _diagnostics.Resume(Epoque) is { } resume) return Discret(resume);
         return null;
