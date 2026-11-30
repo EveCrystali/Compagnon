@@ -35,6 +35,10 @@ public sealed partial class FenetrePilou : Window
     private readonly Reglages _reglages;
     private readonly Scene _scene = new();
     private readonly Grid _racine = new();
+    // Contenu de la fenêtre : la bulle (derrière, à sa propre échelle) et la racine (Pilou, ses jeux, à l'échelle K),
+    // poussée vers le bas quand la bulle, plus grande que Pilou ne le prévoit, a besoin de place au-dessus
+    // (Placement.SurplusBulle). Pilou et ses repères gardent leurs coordonnées dans la racine.
+    private readonly Grid _contenu = new();
     private readonly Border _bulle;
     private readonly StackPanel _lignes = new();
     private readonly StackPanel _pileBulle;
@@ -115,14 +119,15 @@ public sealed partial class FenetrePilou : Window
         Topmost = true;
         Title = "Pilou";
 
-        // Pointe en escalier : 1 bord, 2 fond (la rangée du haut efface le bord de la bulle).
-        _queue = new Pixels(Pixels.Motif("1222221", "0122210", "0012100", "0001000"), new Brush?[] { null, Brushes.Transparent, Brushes.Transparent }, null, 3);
+        // Pointe en escalier : 1 bord, 2 fond (la rangée du haut efface le bord de la bulle). La bulle se mesure en
+        // pixels de sa police (Placement.EchelleBulle) : bord 2, marges 8 et 4, comme avant à 1,3 unité par pixel.
+        _queue = new Pixels(Pixels.Motif("1222221", "0122210", "0012100", "0001000"), new Brush?[] { null, Brushes.Transparent, Brushes.Transparent }, null, Placement.CelluleQueue);
         _bulle = new Border
         {
-            BorderThickness = new Thickness(3),
+            BorderThickness = new Thickness(2),
             CornerRadius = new CornerRadius(0),
-            Padding = new Thickness(10, 5, 10, 6),
-            MaxWidth = LargeurBase - 8,
+            Padding = new Thickness(8, 4, 8, 5),
+            MaxWidth = Placement.LargeurMaxBulle,
             Child = _lignes,
             Cursor = Cursors.Hand,
             ToolTip = "Clic : afficher Claude ; la bulle se range (c'est lu)",
@@ -148,9 +153,8 @@ public sealed partial class FenetrePilou : Window
         _pileBulle = new StackPanel
         {
             Orientation = Orientation.Vertical,
+            // Posée par le bas, juste au-dessus de l'antenne (AppliquerTailleBulle).
             VerticalAlignment = VerticalAlignment.Bottom,
-            // La bulle descend jusqu'au-dessus de l'antenne (la scène garde une marge vide en haut).
-            RenderTransform = new TranslateTransform(0, Scene.MargeY + 6 * Scene.PA),
         };
         _pileBulle.Children.Add(_bulle);
         _pileBulle.Children.Add(_queue);
@@ -161,13 +165,16 @@ public sealed partial class FenetrePilou : Window
 
         _racine.RowDefinitions.Add(new RowDefinition { Height = new GridLength(HauteurBulle) });
         _racine.RowDefinitions.Add(new RowDefinition { Height = new GridLength(Scene.Hauteur) });
-        Grid.SetRow(_pileBulle, 0);
         Grid.SetRow(_scene, 1);
-        _racine.Children.Add(_pileBulle);
         _racine.Children.Add(_scene);
-        _racine.MouseEnter += (_, _) => _survol = true;
-        _racine.MouseLeave += (_, _) => _survol = false;
-        Content = _racine;
+        _racine.VerticalAlignment = VerticalAlignment.Top;
+        _racine.HorizontalAlignment = HorizontalAlignment.Left;
+        // La bulle d'abord : derrière Pilou et ses jeux (une cible de mini-jeu reste cliquable par-dessus).
+        _contenu.Children.Add(_pileBulle);
+        _contenu.Children.Add(_racine);
+        _contenu.MouseEnter += (_, _) => _survol = true;
+        _contenu.MouseLeave += (_, _) => _survol = false;
+        Content = _contenu;
         InitialiserJeux();
         AppliquerTaille();
         Placer(false);
@@ -183,6 +190,7 @@ public sealed partial class FenetrePilou : Window
         Remplir(menu);
         // Fenêtre qui ne s'active pas : sans aide, le menu ne se fermait pas au clic ailleurs (MenuRetro.cs).
         _ = new MenuDiscret(menu, this);
+        BrancherEncart(menu); // l'encart du survol ne reste jamais derrière le menu (EncartSurvol.cs)
         BrancherModeBureau(menu); // un clic de la personne : ce qui suit est une réponse (ModeBureau.cs)
         _scene.ContextMenu = menu;
         _bulle.ContextMenu = menu;
@@ -307,9 +315,41 @@ public sealed partial class FenetrePilou : Window
     {
         CalculerEchelle();
         _racine.LayoutTransform = new ScaleTransform(K, K);
-        Width = LargeurBase * K;
-        Height = (HauteurBulle + Scene.Hauteur) * K;
+        AppliquerTailleBulle();
+        Width = LargeurBase * K + _elargi;
+        Height = _decalage + (HauteurBulle + Scene.Hauteur) * K;
         _scene.InvalidateVisual();
+    }
+
+    // Taille de la bulle, à part de celle de Pilou (Reglages.TailleBulle, Placement.EchelleBulle) : la pile (bulle et
+    // pointe) prend sa propre échelle, un pixel de bulle sur un nombre entier de pixels physiques ; la fenêtre gagne
+    // la place qu'il lui faut au-dessus et du côté de la place, en pixels physiques entiers, pour que Pilou reste sur
+    // la même grille et aux mêmes coordonnées dans la racine.
+    private double _kBulle = 1;
+    private double _decalage;   // place ajoutée au-dessus de la racine, en unités d'écran
+    private double _elargi;     // place ajoutée du côté de la place (à droite de Pilou s'il est à gauche), idem
+
+    private double EchelleRelativeBulle => _kBulle / K;
+
+    // Bord gauche de la racine (Pilou) à l'écran : la place ajoutée est à sa gauche quand Pilou est à droite.
+    private double GaucheRacine => Left + (_aGauche ? 0 : _elargi);
+
+    private static double PixelsEntiers(double v) => Math.Ceiling(v * Finesse.Dpi - 1e-6) / Finesse.Dpi;
+
+    private void AppliquerTailleBulle()
+    {
+        _kBulle = Placement.EchelleBulle(_reglages.TailleBulle, Finesse.Dpi);
+        double s = EchelleRelativeBulle;
+        _decalage = PixelsEntiers(Placement.SurplusBulle(s) * K);
+        _elargi = PixelsEntiers(Placement.ElargiBulle(s) * K);
+        _pileBulle.LayoutTransform = new ScaleTransform(_kBulle, _kBulle);
+        // Bas de la bulle : au-dessus de l'antenne, à DescenteBulle sous la rangée de la bulle (comme avant).
+        double bas = (Scene.Hauteur - Placement.DescenteBulle) * K;
+        _pileBulle.Margin = new Thickness(0, 0, 0, Finesse.Active ? Placement.Aligner(bas, Finesse.Dpi) : bas);
+        _racine.Margin = new Thickness(0, _decalage, 0, 0);
+        _racine.Width = LargeurBase;
+        Placer(_aGauche);
+        _visible = (-1, -1); // Borner recalcule la découpe
     }
 
     // Échelle de la fenêtre et repères du dessin fin (Finesse), d'après la Taille, le réglage « Dessin fin » et la
@@ -418,8 +458,8 @@ public sealed partial class FenetrePilou : Window
         if (style is not null && !alerte) bord = Pinceau(style.Bord);
         _bulle.Background = fond;
         _bulle.BorderBrush = bord;
-        _bulle.BorderThickness = new Thickness(style?.Epaisseur ?? 3);
-        _bulle.CornerRadius = new CornerRadius(style?.Rayon ?? 0);
+        _bulle.BorderThickness = new Thickness(Placement.EnPixelsBulle(style?.Epaisseur ?? 3));
+        _bulle.CornerRadius = new CornerRadius(style?.Rayon is > 0 and var r ? Placement.EnPixelsBulle(r) : 0);
         _queue.Palette = new Brush?[] { null, bord, fond };
     }
 
@@ -539,7 +579,7 @@ public sealed partial class FenetrePilou : Window
     {
         Text = texte,
         FontFamily = new FontFamily("Segoe UI"),
-        FontSize = 11.5,
+        FontSize = 11.5 / Placement.UniteAvant, // en pixels de bulle (Placement.EchelleBulle)
         Foreground = Couleurs.Pale,
         TextTrimming = TextTrimming.CharacterEllipsis,
         Margin = new Thickness(0, 1, 0, 1),
@@ -552,7 +592,7 @@ public sealed partial class FenetrePilou : Window
         var tb = new TextBlock
         {
             FontFamily = new FontFamily("Segoe UI"),
-            FontSize = 12.5,
+            FontSize = 12.5 / Placement.UniteAvant,
             Foreground = c.Texte,
             TextTrimming = TextTrimming.CharacterEllipsis,
             Margin = new Thickness(0, 1, 0, 1),
@@ -579,10 +619,11 @@ public sealed partial class FenetrePilou : Window
         _aGauche = aGauche;
         var cote = aGauche ? HorizontalAlignment.Left : HorizontalAlignment.Right;
         _scene.HorizontalAlignment = cote;
+        _racine.HorizontalAlignment = cote;
         _pileBulle.HorizontalAlignment = cote;
         _queue.HorizontalAlignment = cote;
-        double marge = Scene.Largeur / 2 - 12;
-        _queue.Margin = aGauche ? new Thickness(marge, -6, 0, 0) : new Thickness(0, -6, marge, 0);
+        double marge = Placement.MargeQueue(EchelleRelativeBulle);
+        _queue.Margin = aGauche ? new Thickness(marge, -4, 0, 0) : new Thickness(0, -4, marge, 0);
     }
 
     private double PiedsDansFenetre => Placement.PiedsDansFenetre(_aGauche, K);
@@ -813,8 +854,9 @@ public sealed partial class FenetrePilou : Window
         }
         // Dessin fin : la fenêtre se pose sur un pixel physique entier, même en marchant.
         double gaucheFenetre = Placement.GaucheFenetre(_x, _aGauche, K), haut = Placement.HautFenetre(_yPieds, K);
+        if (!_aGauche) gaucheFenetre -= _elargi;
         Left = Finesse.Active ? Placement.Aligner(gaucheFenetre, Finesse.Dpi) : gaucheFenetre;
-        Top = Finesse.Active ? Placement.Aligner(haut, Finesse.Dpi) : haut;
+        Top = Finesse.Active ? Placement.Aligner(haut - _decalage, Finesse.Dpi) : haut - _decalage;
         Borner();
     }
 
@@ -825,12 +867,14 @@ public sealed partial class FenetrePilou : Window
 
     private void Borner()
     {
-        var v = Placement.Visible(Left, K, _zone.Left, _zone.Right);
+        // Largeur de la bulle : la place sur l'écran depuis le bord de la fenêtre côté Pilou, sans dépasser la fenêtre.
+        double place = Math.Min(Width, _aGauche ? _zone.Right - Left : Left + Width - _zone.Left);
+        _bulle.MaxWidth = Placement.LargeurBulleEcran(place, _kBulle);
+        var v = Placement.Visible(GaucheRacine, K, _zone.Left, _zone.Right);
         if (v == _visible && _aGauche == _visibleAGauche) return;
         _visibleAGauche = _aGauche;
         _visible = v;
         _racine.Clip = v == (0, LargeurBase) ? null : new RectangleGeometry(new Rect(v.X0, -4000, v.X1 - v.X0, 8000));
-        _bulle.MaxWidth = Placement.LargeurBulle(_aGauche, v);
     }
 
     // Claude t'attend (et ce n'est pas encore « lu ») : Pilou court se placer sous la souris,
@@ -1076,7 +1120,7 @@ public sealed partial class FenetrePilou : Window
     {
         var rendu = new System.Windows.Media.Imaging.RenderTargetBitmap(
             (int)Math.Ceiling(Width), (int)Math.Ceiling(Height), 96, 96, PixelFormats.Pbgra32);
-        rendu.Render(_racine);
+        rendu.Render(_contenu);
         var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
         png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rendu));
         using var f = File.Create(chemin);
