@@ -25,8 +25,8 @@ public sealed class ConnecteurEditeurs : Connecteur
         "(Visual Studio 2022).\n" +
         "2. VS Code : Extensions → « … » → Installer depuis un VSIX. Visual Studio : double-clic sur le .vsix, puis redémarre VS.\n" +
         "3. L'extension lit seule le jeton de l'API locale dans reglages.json (ou colle-le dans ses réglages).\n" +
-        "Ce qui est envoyé, et seulement à 127.0.0.1 : le nom du fichier, les deux comptes et, si tu coches la case, " +
-        "le premier message d'erreur. Détails : docs/EDITEURS.md.";
+        "Ce qui est envoyé, et seulement à 127.0.0.1 : le nom du fichier, les deux comptes, la ligne des trois premières " +
+        "erreurs et, si tu coches la case, leurs messages. Détails : docs/EDITEURS.md.";
 
     public override IReadOnlyList<ReglageConnecteur> Reglages { get; } = new[]
     {

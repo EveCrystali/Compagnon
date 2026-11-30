@@ -243,6 +243,8 @@ public sealed partial class FenetrePilou
         if (nom == "menu" || nom.StartsWith("menu:")) EssaiMenu(nom[4..]);
         // --essai=bureau : le mode travail (en mémoire).
         if (nom == "bureau") _reglages.ModeBureau = ModeTravail.Travail;
+        // --essai=tableau[:charge|une|rien] : la bulle de travail permanente (FenetreTableauBord.cs).
+        if (nom == "tableau" || nom.StartsWith("tableau:")) EssaiTableau(nom.Length > 8 ? nom[8..] : "charge");
         // --essai=bienvenue (avec un dossier de données neuf) : la première minute en accéléré, pour la filmer.
         if (nom == "bienvenue") _bienvenueVite = 5;
         // --essai=visite:depart|arrivee|jeu|retour : une visite chez un ami « Léo », sans réseau.

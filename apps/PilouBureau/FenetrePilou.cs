@@ -474,6 +474,7 @@ public sealed partial class FenetrePilou : Window
     {
         foreach (var e in _vivantes) _lus[e.Session] = Signature(e);
         _notifs.Vider();
+        _nonLus.Vider(); // un clic sur la bulle : les nouveaux messages sont vus
         _survol = false;
         _alerteJusque = -1e9;
         Bulle(_vivantes, Epoque);
@@ -481,6 +482,12 @@ public sealed partial class FenetrePilou : Window
 
     private void Bulle(IReadOnlyList<EtatSession> vivantes, double epoque)
     {
+        // Mode travail : la bulle reste affichée, en tableau de bord (FenetreTableauBord.cs).
+        if (BulleTableau)
+        {
+            BulleTravail(vivantes, epoque);
+            return;
+        }
         // Au survol : tout. Sinon : seulement les sessions où il s'est passé quelque chose depuis le dernier « lu ».
         var nonLues = _survol ? vivantes : vivantes.Where(e => !_lus.TryGetValue(e.Session, out var sig) || sig != Signature(e)).ToList();
         var (toutes, autres) = Statut.Lignes(nonLues, epoque, _image0++);

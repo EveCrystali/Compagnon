@@ -9,11 +9,17 @@ namespace PilouBureau;
 // compte du fichier actif change ou qu'on change de fichier, après 2,5 s de calme, jamais pendant la saisie,
 // au plus une bulle toutes les 20 s ; un fichier propre où l'on arrive ne lui inspire rien.
 
+// Une des premières erreurs du fichier actif : sa ligne (à partir de 1) et, si l'extension l'envoie, son message nettoyé.
+public sealed record ErreurCode(int Ligne, string Message = "");
+
 // Un relevé envoyé par une extension d'éditeur. Fichier : nom seul (jamais le chemin) ; vide = plus de fichier actif.
-public sealed record RapportDiagnostics(string Source, string Fichier, int Erreurs, int Avertissements, string Message = "", double T = 0)
+// Premieres : les trois premières erreurs au plus, dans l'ordre des lignes (bulle de travail, TableauBord.cs).
+public sealed record RapportDiagnostics(string Source, string Fichier, int Erreurs, int Avertissements, string Message = "", double T = 0,
+    IReadOnlyList<ErreurCode>? Premieres = null)
 {
     public const int MaxFichier = 80;
     public const int MaxMessage = 160;
+    public const int MaxPremieres = 3;
 
     // Lecture tolérante ; null (avec l'erreur) si le corps ne va pas.
     // {"source":"vs","fichier":"Program.cs","erreurs":3,"avertissements":2,"message":"CS1002: ; attendu"}
@@ -38,8 +44,20 @@ public sealed record RapportDiagnostics(string Source, string Fichier, int Erreu
             }
             bool ferme = o["ferme"] is JsonValue f && f.TryGetValue<bool>(out var b) && b;
             var fichier = ferme ? "" : NomFichier(S("fichier"));
-            return new RapportDiagnostics(source, fichier, fichier == "" ? 0 : N("erreurs"), fichier == "" ? 0 : N("avertissements"),
-                fichier == "" ? "" : Nettoyer(S("message"), MaxMessage), maintenant);
+            int erreurs = fichier == "" ? 0 : N("erreurs");
+            // « premieres » : [{"ligne":12,"message":"CS1002: ; attendu"},{"ligne":40}], trois au plus (un ancien
+            // client ne l'envoie pas : la bulle de travail se contente alors du compte).
+            var premieres = new List<ErreurCode>();
+            if (erreurs > 0 && o["premieres"] is JsonArray tab)
+                foreach (var x in tab.OfType<JsonObject>().Take(MaxPremieres))
+                {
+                    int ligne = x["ligne"] is JsonValue lv && lv.TryGetValue<double>(out var d) && !double.IsNaN(d)
+                        ? (int)Math.Clamp(d, 0, 9_999_999) : 0;
+                    var msg = x["message"] is JsonValue mv && mv.TryGetValue<string>(out var m) ? Nettoyer(m, MaxMessage) : "";
+                    if (ligne > 0 || msg != "") premieres.Add(new ErreurCode(ligne, msg));
+                }
+            return new RapportDiagnostics(source, fichier, erreurs, fichier == "" ? 0 : N("avertissements"),
+                fichier == "" ? "" : Nettoyer(S("message"), MaxMessage), maintenant, premieres.Take(erreurs).ToList());
         }
         catch (JsonException)
         {

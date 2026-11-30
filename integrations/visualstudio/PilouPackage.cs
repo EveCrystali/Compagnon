@@ -211,7 +211,7 @@ namespace PilouVisualStudio
 
         [Category("Pilou")]
         [DisplayName("Premier message d'erreur")]
-        [Description("Envoyer aussi le premier message d'erreur (chemins retirés, 160 caractères au plus). Pilou ne l'affiche que si sa case est cochée.")]
+        [Description("Envoyer aussi les messages des trois premières erreurs (chemins retirés, 160 caractères au plus). Pilou ne les affiche que si sa case est cochée.")]
         public bool EnvoyerMessage { get; set; }
 
         [Category("API locale")]

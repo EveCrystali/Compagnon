@@ -36,7 +36,7 @@ public sealed partial class FenetrePilou
         }
         var ctx = _registre.Contexte(c);
         _diagnostics.AvecNom = ctx.Lire("nom") != "non";
-        _diagnostics.AvecMessage = ctx.Lire("message") == "oui";
+        _diagnostics.AvecMessage = ctx.Lire("message") == "oui" || _essaiTableau;
         if (_diagnostics.Battre(Epoque, Retenu) is not { } a) return;
         _diagAnnonce = a;
         _diagJusque = Maintenant + (a.Ton == TonDiagnostics.Erreurs ? 5000 : 3500);

@@ -74,6 +74,8 @@ public sealed class Reglages
     public string Sons { get; set; } = "normaux";
     // « Pilou au bureau » : « complet » (toute sa vie, par défaut) ou « travail » (seulement le travail ; ModeTravail.cs).
     public string ModeBureau { get; set; } = ModeTravail.Complet;
+    // En mode travail, la bulle reste affichée et sert de tableau de bord (TableauBord.cs). Hors travail : sans effet.
+    public bool BulleTravail { get; set; } = true;
     public string Musique { get; set; } = "discrete";
     // Mise à jour automatique (dernière release du dépôt), vérifiée au démarrage puis chaque jour.
     public bool MiseAJourAuto { get; set; } = true;

@@ -101,6 +101,12 @@ Dernière mise à jour : 28 novembre 2026.
   s'installe ; clic gauche, clic droit ; l'Aventure), jamais pendant la saisie, une seule fois ; sur Android, une ligne
   discrète sur l'Accueil, qui part à la première caresse. Page joueur [MODE-EMPLOI.md](MODE-EMPLOI.md), rangée comme
   le menu, liée du README et de *Réglages ▸ Mode d'emploi…*. Film : `docs/maquettes/premiere-minute/`.
+- **Bulle de travail** (Windows, `TableauBord.cs`) : en mode travail, la bulle reste affichée (réglage « Bulle au
+  travail », activé par défaut) : sessions qui attendent puis qui travaillent, trois premières erreurs du fichier
+  actif (les extensions VS Code et Visual Studio envoient désormais `premieres` : ligne, message si permis), nombre de
+  nouveaux mails / mentions Discord / notifications GitHub depuis le dernier clic sur la bulle, réunion dans la
+  demi-heure. Au plus 8 lignes, « + n » au-delà ; une ligne pâle quand rien n'attend. Essai : `--essai=tableau[:charge|une|rien]`.
+  Pas encore sur Android ; pas de Teams (étude rendue au pilote, rien de codé).
 - **Bandeau mince, raccourcis et mode travail** (Windows) : plus d'encart au survol ; le bandeau (niveau, XP, pièces)
   ne vit qu'en tête du menu, en deux lignes (environ 50 px au lieu de près de 100). Au survol, la bulle montre les
   sessions et l'activité en cours. Sous le bandeau, une rangée de raccourcis : pêcher, cuisiner, au hasard, travail.

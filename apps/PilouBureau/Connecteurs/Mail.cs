@@ -249,7 +249,8 @@ public sealed class ConnecteurMail : Connecteur
                 // Première fois (ou boîte réindexée) : un seul résumé, pas un mail par mail ; le curseur part
                 // du dernier mail existant, lu ou non.
                 if (validiteVue == 0 && uids.Count > 0)
-                    sortie.Add(new EvenementPilou(Id, "notification", $"📬 {uids.Count} mail{(uids.Count > 1 ? "s" : "")} non lu{(uids.Count > 1 ? "s" : "")}", ""));
+                    sortie.Add(new EvenementPilou(Id, "notification", $"📬 {uids.Count} mail{(uids.Count > 1 ? "s" : "")} non lu{(uids.Count > 1 ? "s" : "")}", "",
+                        0, 0, new Dictionary<string, string> { ["compte"] = uids.Count.ToString(CultureInfo.InvariantCulture) }));
                 ctx.Ecrire("curseur", $"{validite}:{Math.Max(max, suivant - 1)}");
                 return sortie;
             }
