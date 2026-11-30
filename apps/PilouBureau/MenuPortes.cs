@@ -299,7 +299,6 @@ public sealed partial class FenetrePilou
 
         ChoixAPlat(m, "Taille", new[] { ("Petit", 0.75), ("Normal", 1.0), ("Grand", 1.3) }, _reglages.Taille,
             v => { _reglages.Taille = v; AppliquerTaille(); });
-        ChoixAPlat(m, "Taille de la bulle", Placement.CransBulle, _reglages.TailleBulle ?? Placement.DefautBulle, v => { _reglages.TailleBulle = v; AppliquerTaille(); Bulle(_vivantes, Epoque); });
         var fin = Case("Dessin fin", _reglages.DessinFin, v =>
         {
             _reglages.DessinFin = v;
@@ -309,6 +308,7 @@ public sealed partial class FenetrePilou
         fin.ToolTip = "Pilou dessiné deux fois plus fin, en pixels nets à toutes les mises à l'échelle. Décoché : le dessin d'origine.\n"
                       + MesuresDessin();
         m.Items.Add(fin);
+        ChoixAPlat(m, "Taille de la bulle", Placement.CransBulle, _reglages.TailleBulle ?? Placement.DefautBulle, v => { _reglages.TailleBulle = v; AppliquerTaille(); Bulle(_vivantes, Epoque); });
         return m;
     }
 
