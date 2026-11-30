@@ -24,6 +24,11 @@ public sealed class TextePixel : FrameworkElement
 
     public bool Titre { get; set; }
 
+    // Famille : « texte » (hauteur d'x 5) ou « moyenne » (hauteur d'x 7) ; Titre prend sa version grasse.
+    public string Famille { get; set; } = "texte";
+
+    private string NomPolice => Famille == "texte" ? (Titre ? "titre" : "texte") : Famille + (Titre ? "-titre" : "");
+
     public int MaxLignes { get; set; }
 
     // Chaque ligne centrée dans la largeur de l'élément (étiquettes sous une image, titres).
@@ -59,10 +64,10 @@ public sealed class TextePixel : FrameworkElement
         }
     }
 
-    private PolicePixel? Police => Titre ? PolicePixel.Titre : PolicePixel.Texte;
+    private PolicePixel? Police => PolicePixel.Ressource(NomPolice);
 
     private PolicePixel? PoliceDessin(int n) =>
-        Finesse.Active && n % 2 == 0 ? PolicePixel.Ressource(Titre ? "titre2x" : "texte2x") ?? Police : Police;
+        Finesse.Active && n % 2 == 0 ? PolicePixel.Ressource(NomPolice + "2x") ?? Police : Police;
 
     protected override Size MeasureOverride(Size dispo)
     {
@@ -106,7 +111,7 @@ public sealed class TextePixel : FrameworkElement
                     if (pose.Code is (' ' or 0xA0 or 0x202F or 0x2009)) continue;
                     // Un signe d'interface (assets/signes.txt) : son sprite 7 × 7, à la hauteur des capitales.
                     if (StylePixel.Signe(pose.Code, n % 2 == 0 && Finesse.Active) is { } signe)
-                        StylePixel.Dessiner(dc, signe, dxl + pose.X * _unite, (pose.Y + 3) * _unite, signe.Images[0].Length > 7 ? _unite / 2 : _unite, _couleur);
+                        StylePixel.Dessiner(dc, signe, dxl + pose.X * _unite, (pose.Y + p.Base - 7) * _unite, signe.Images[0].Length > 7 ? _unite / 2 : _unite, _couleur);
                     else Systeme(dc, pose, p, dxl);
                     continue;
                 }

@@ -788,3 +788,825 @@ tu m'as appelé ? je fais demi-tour !
 | 3  
 | 12 » !
 # 3072350695
+
+= moyenne 0 0
+Portez ce vieux whisky au juge blond qui fume.
+| 238 Portez ce vieux whisky au juge blond qui fume.
+# 2184762469
+
+= moyenne 120 0
+Portez ce vieux whisky au juge blond qui fume.
+| 117 Portez ce vieux whisky
+| 116 au juge blond qui fume.
+# 4160697171
+
+= moyenne 0 0
+Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.
+| 341 Voix ambiguë d’un cœur qui, au zéphyr, préfère les jattes de kiwis.
+# 748705737
+
+= moyenne 120 0
+Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.
+| 120 Voix ambiguë d’un cœur
+| 116 qui, au zéphyr, préfère
+| 95 les jattes de kiwis.
+# 2685272721
+
+= moyenne 0 0
+Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d'exquis rôtis de bœuf au kir à l'aÿ d'âge mûr.
+| 569 Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d’exquis rôtis de bœuf au kir à l’aÿ d’âge mûr.
+# 3338331016
+
+= moyenne 120 0
+Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d'exquis rôtis de bœuf au kir à l'aÿ d'âge mûr.
+| 118 Dès Noël, où un zéphyr
+| 113 haï me vêt de glaçons
+| 88 würmiens, je dîne
+| 115 d’exquis rôtis de bœuf
+| 115 au kir à l’aÿ d’âge mûr.
+# 2086538510
+
+= moyenne 0 0
+ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L'ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+| 445 ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L’ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+# 102042070
+
+= moyenne 120 0
+ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L'ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+| 119 ÂME ÉPRISE, ŒIL VIF :
+| 111 ÇA DÉCOIFFE À L’ÎLE
+| 110 DU NORD ! « ÊTRE OU
+| 90 NE PAS ÊTRE ? »
+# 1580682870
+
+= moyenne 0 0
+Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+| 390 Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+# 2584374061
+
+= moyenne 120 0
+Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+| 99 Deuxième jour : déjà
+| 103 joyeux, Alexis jongle
+| 117 avec six kiwis ! « Alors,
+| 56 on y va ? »
+# 3024374955
+
+= moyenne 180 0
+coucou ! je m'installe en bas de ton écran, sans te déranger. on grandit ensemble ♥
+| 180 coucou ! je m’installe en bas de ton
+| 141 écran, sans te déranger. on
+| 98 grandit ensemble ♥
+# 1107978788
+
+= moyenne 96 3
+coucou ! je m'installe en bas de ton écran, sans te déranger. on grandit ensemble ♥
+| 53 coucou ! je
+| 85 m’installe en bas
+| 96 de ton écran, san…
+# 479073518
+
+= moyenne 180 0
+toc toc ! Claude t'attend
+| 126 toc toc ! Claude t’attend
+# 1837919259
+
+= moyenne 96 3
+toc toc ! Claude t'attend
+| 80 toc toc ! Claude
+| 41 t’attend
+# 4284159097
+
+= moyenne 180 0
+je suis rentré… bredouille et un peu cabossé (clic sur le coffre : le journal)
+| 159 je suis rentré… bredouille et un
+| 177 peu cabossé (clic sur le coffre : le
+| 38 journal)
+# 382813765
+
+= moyenne 96 3
+je suis rentré… bredouille et un peu cabossé (clic sur le coffre : le journal)
+| 75 je suis rentré…
+| 79 bredouille et un
+| 94 peu cabossé (clic…
+# 2040998842
+
+= moyenne 180 0
+tu m'as appelé ? je fais demi-tour !
+| 178 tu m’as appelé ? je fais demi-tour !
+# 1551594979
+
+= moyenne 96 3
+tu m'as appelé ? je fais demi-tour !
+| 84 tu m’as appelé ?
+| 89 je fais demi-tour !
+# 1285116831
+
+= moyenne 180 0
+c'est oublié. tu restes « toi », c'est très bien
+| 151 c’est oublié. tu restes « toi »,
+| 75 c’est très bien
+# 4210851213
+
+= moyenne 96 3
+c'est oublié. tu restes « toi », c'est très bien
+| 75 c’est oublié. tu
+| 71 restes « toi »,
+| 75 c’est très bien
+# 2285645467
+
+= moyenne 180 0
+✦ tout propre !
+| 76 ✦ tout propre !
+# 1295561759
+
+= moyenne 96 3
+✦ tout propre !
+| 76 ✦ tout propre !
+# 1295561759
+
+= moyenne 180 0
+hmpf ! ☁
+| 42 hmpf ! ☁
+# 1492411654
+
+= moyenne 96 3
+hmpf ! ☁
+| 42 hmpf ! ☁
+# 1492411654
+
+= moyenne 180 0
++12 po · niveau 4 ✓
+| 98 +12 po · niveau 4 ✓
+# 1509254540
+
+= moyenne 96 3
++12 po · niveau 4 ✓
+| 86 +12 po · niveau 4
+| 7 ✓
+# 1180630592
+
+= moyenne 180 0
+je suis plein d'énergie ⚡, garde-le pour plus tard
+| 169 je suis plein d’énergie ⚡, garde-le
+| 73 pour plus tard
+# 346413864
+
+= moyenne 96 3
+je suis plein d'énergie ⚡, garde-le pour plus tard
+| 59 je suis plein
+| 96 d’énergie ⚡, garde-
+| 86 le pour plus tard
+# 1698582146
+
+= moyenne 180 0
+la pierre de calme retient l'évolution (clic droit → Évolution pour la laisser faire)
+| 130 la pierre de calme retient
+| 167 l’évolution (clic droit → Évolution
+| 105 pour la laisser faire)
+# 1780845512
+
+= moyenne 96 3
+la pierre de calme retient l'évolution (clic droit → Évolution pour la laisser faire)
+| 91 la pierre de calme
+| 90 retient l’évolution
+| 66 (clic droit →…
+# 530070132
+
+= moyenne 150 0
+bonne semaine ! j'ai mis des chaussettes neuves. enfin, je n'ai pas de chaussettes
+| 138 bonne semaine ! j’ai mis des
+| 150 chaussettes neuves. enfin, je
+| 122 n’ai pas de chaussettes
+# 3689793402
+
+= moyenne 150 0
+c'est le soir ! j'ai voulu éteindre la lumière, je n'ai pas trouvé l'interrupteur
+| 115 c’est le soir ! j’ai voulu
+| 131 éteindre la lumière, je n’ai
+| 128 pas trouvé l’interrupteur
+# 2289442203
+
+= moyenne 150 0
+te revoilà ! la nuit a été longue, j'ai compté les moutons de l'écran de veille
+| 120 te revoilà ! la nuit a été
+| 113 longue, j’ai compté les
+| 143 moutons de l’écran de veille
+# 2384026923
+
+= moyenne 150 0
+tu as bien avancé, je crois. je ne comprends pas tout, mais ça avait l'air bien
+| 150 tu as bien avancé, je crois. je
+| 147 ne comprends pas tout, mais
+| 87 ça avait l’air bien
+# 3919667010
+
+= moyenne 150 0
+coucou. j'ai compté les pixels de l'écran pendant la nuit. il y en a beaucoup
+| 148 coucou. j’ai compté les pixels
+| 142 de l’écran pendant la nuit. il
+| 83 y en a beaucoup
+# 3034340199
+
+= moyenne 150 0
+c'est la rentrée ! j'ai taillé mes crayons. je n'en ai pas, mais l'idée y est
+| 133 c’est la rentrée ! j’ai taillé
+| 141 mes crayons. je n’en ai pas,
+| 82 mais l’idée y est
+# 1544116779
+
+= moyenne 150 0
+l'hiver commence aujourd'hui. c'est la nuit la plus longue, on se tient chaud
+| 146 l’hiver commence aujourd’hui.
+| 139 c’est la nuit la plus longue,
+| 89 on se tient chaud
+# 1463504256
+
+= moyenne 150 0
+tu te souviens de Grumeau ? je parie qu'il a encore quatre secondes de retard
+| 147 tu te souviens de Grumeau ?
+| 148 je parie qu’il a encore quatre
+| 100 secondes de retard
+# 1985291774
+
+= moyenne 150 0
+bonjour ! j'ai gardé ta place au chaud
+| 138 bonjour ! j’ai gardé ta place
+| 45 au chaud
+# 2426587863
+
+= moyenne 150 0
+une nouvelle semaine ensemble. j'ai hâte de voir ce qu'on en fait
+| 107 une nouvelle semaine
+| 148 ensemble. j’ai hâte de voir ce
+| 64 qu’on en fait
+# 2210796075
+
+= moyenne 150 0
+te revoilà ! oh, comme je suis content
+| 147 te revoilà ! oh, comme je suis
+| 39 content
+# 2259926918
+
+= moyenne 150 0
+c'est vendredi ! bon week-end bientôt
+| 134 c’est vendredi ! bon week-
+| 57 end bientôt
+# 2073208207
+
+= moyenne 150 0
+ça sent la crêpe quelque part. ou alors je l'imagine très fort
+| 127 ça sent la crêpe quelque
+| 128 part. ou alors je l’imagine
+| 46 très fort
+# 706086099
+
+= moyenne 150 0
+brr ! même mon antenne a la chair de poule
+| 144 brr ! même mon antenne a la
+| 71 chair de poule
+# 510999051
+
+= moyenne 150 0
+je garde nos petits moments dans ma tête. il y a de la place
+| 146 je garde nos petits moments
+| 127 dans ma tête. il y a de la
+| 26 place
+# 1981679602
+
+= moyenne 150 0
+courage, aventurier ! je garde le bureau pendant ta quête
+| 118 courage, aventurier ! je
+| 140 garde le bureau pendant ta
+| 28 quête
+# 3248465207
+
+= moyenne 200 4
+La Grande Panne
+| 85 La Grande Panne
+# 1131145855
+
+= moyenne 200 4
+La Citadelle du nuage
+| 109 La Citadelle du nuage
+# 3179952470
+
+= moyenne 200 4
+« Pilou, stagiaire. Pause déjeuner. Retour à 13 h 38. » Tu as choisi de ne jamais relancer l'heure.
+| 167 « Pilou, stagiaire. Pause déjeuner.
+| 196 Retour à 13 h 38. » Tu as choisi de ne
+| 118 jamais relancer l’heure.
+# 3007303303
+
+= moyenne 200 4
+L'école des rainettes
+| 108 L’école des rainettes
+# 4101955327
+
+= moyenne 200 4
+La dernière nuit
+| 80 La dernière nuit
+# 64661146
+
+= moyenne 200 4
+Il a plu sur le toit de la halte. Le vieux coq de fer a tourné, pour la première fois depuis des années.
+| 198 Il a plu sur le toit de la halte. Le vieux
+| 192 coq de fer a tourné, pour la première
+| 118 fois depuis des années.
+# 3692160850
+
+= moyenne 200 4
+L'atelier de Basile
+| 91 L’atelier de Basile
+# 3709804697
+
+= moyenne 200 4
+La nuit des six bateaux
+| 119 La nuit des six bateaux
+# 110696163
+
+= moyenne 40 0
+anticonstitutionnellement
+| 36 anticon
+| 36 stitutio
+| 37 nnellem
+| 16 ent
+# 467931352
+
+= moyenne 60 0
+demi-tour, arc-en-ciel et grand-mère
+| 50 demi-tour,
+| 55 arc-en-ciel
+| 48 et grand-
+| 24 mère
+# 3450626161
+
+= moyenne 0 0
+deux  espaces\net un retour
+| 69 deux espaces
+| 63 et un retour
+# 2845830576
+
+= moyenne 100 0
+
+| 0 
+# 2166136261
+
+= moyenne 80 0
+😀 hors police ♥
+| 78 😀 hors police ♥
+# 2235550661
+
+= moyenne 70 0
+« oui » ; « non » : « peut-être ? »
+| 37 « oui » ;
+| 40 « non » :
+| 36 « peut-
+| 40 être ? »
+# 3105212856
+
+= moyenne 30 0
+tu m'as appelé ? je fais demi-tour !
+| 10 tu
+| 22 m’as
+| 26 appel
+| 28 é ? je
+| 18 fais
+| 26 demi-
+| 26 tour !
+# 991559979
+
+= moyenne 12 0
+« étroit » !
+| 5 «
+| 9  é
+| 9 tr
+| 7 oi
+| 4 t
+| 3  
+| 11 » !
+# 906607065
+
+= moyenne-titre 0 0
+Portez ce vieux whisky au juge blond qui fume.
+| 284 Portez ce vieux whisky au juge blond qui fume.
+# 4050680032
+
+= moyenne-titre 120 0
+Portez ce vieux whisky au juge blond qui fume.
+| 94 Portez ce vieux
+| 88 whisky au juge
+| 90 blond qui fume.
+# 3112370129
+
+= moyenne-titre 0 0
+Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.
+| 408 Voix ambiguë d’un cœur qui, au zéphyr, préfère les jattes de kiwis.
+# 1562907262
+
+= moyenne-titre 120 0
+Voix ambiguë d'un cœur qui, au zéphyr, préfère les jattes de kiwis.
+| 106 Voix ambiguë d’un
+| 75 cœur qui, au
+| 117 zéphyr, préfère les
+| 92 jattes de kiwis.
+# 3833259431
+
+= moyenne-titre 0 0
+Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d'exquis rôtis de bœuf au kir à l'aÿ d'âge mûr.
+| 679 Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d’exquis rôtis de bœuf au kir à l’aÿ d’âge mûr.
+# 536015828
+
+= moyenne-titre 120 0
+Dès Noël, où un zéphyr haï me vêt de glaçons würmiens, je dîne d'exquis rôtis de bœuf au kir à l'aÿ d'âge mûr.
+| 94 Dès Noël, où un
+| 110 zéphyr haï me vêt
+| 64 de glaçons
+| 105 würmiens, je dîne
+| 101 d’exquis rôtis de
+| 109 bœuf au kir à l’aÿ
+| 60 d’âge mûr.
+# 2662617377
+
+= moyenne-titre 0 0
+ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L'ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+| 522 ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L’ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+# 793734468
+
+= moyenne-titre 120 0
+ÂME ÉPRISE, ŒIL VIF : ÇA DÉCOIFFE À L'ÎLE DU NORD ! « ÊTRE OU NE PAS ÊTRE ? »
+| 106 ÂME ÉPRISE, ŒIL
+| 115 VIF : ÇA DÉCOIFFE
+| 108 À L’ÎLE DU NORD !
+| 114 « ÊTRE OU NE PAS
+| 55 ÊTRE ? »
+# 4017208267
+
+= moyenne-titre 0 0
+Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+| 470 Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+# 2866823397
+
+= moyenne-titre 120 0
+Deuxième jour : déjà joyeux, Alexis jongle avec six kiwis ! « Alors, on y va ? »
+| 119 Deuxième jour : déjà
+| 83 joyeux, Alexis
+| 90 jongle avec six
+| 118 kiwis ! « Alors, on y
+| 36 va ? »
+# 143490263
+
+= moyenne-titre 180 0
+coucou ! je m'installe en bas de ton écran, sans te déranger. on grandit ensemble ♥
+| 172 coucou ! je m’installe en bas
+| 132 de ton écran, sans te
+| 122 déranger. on grandit
+| 68 ensemble ♥
+# 1749856243
+
+= moyenne-titre 96 3
+coucou ! je m'installe en bas de ton écran, sans te déranger. on grandit ensemble ♥
+| 64 coucou ! je
+| 76 m’installe en
+| 71 bas de ton…
+# 3263314635
+
+= moyenne-titre 180 0
+toc toc ! Claude t'attend
+| 151 toc toc ! Claude t’attend
+# 3516161686
+
+= moyenne-titre 96 3
+toc toc ! Claude t'attend
+| 96 toc toc ! Claude
+| 49 t’attend
+# 905486369
+
+= moyenne-titre 180 0
+je suis rentré… bredouille et un peu cabossé (clic sur le coffre : le journal)
+| 172 je suis rentré… bredouille et
+| 165 un peu cabossé (clic sur le
+| 113 coffre : le journal)
+# 3832122071
+
+= moyenne-titre 96 3
+je suis rentré… bredouille et un peu cabossé (clic sur le coffre : le journal)
+| 90 je suis rentré…
+| 95 bredouille et un
+| 81 peu cabossé…
+# 881964431
+
+= moyenne-titre 180 0
+tu m'as appelé ? je fais demi-tour !
+| 144 tu m’as appelé ? je fais
+| 64 demi-tour !
+# 1732119384
+
+= moyenne-titre 96 3
+tu m'as appelé ? je fais demi-tour !
+| 44 tu m’as
+| 94 appelé ? je fais
+| 64 demi-tour !
+# 748246075
+
+= moyenne-titre 180 0
+c'est oublié. tu restes « toi », c'est très bien
+| 136 c’est oublié. tu restes
+| 137 « toi », c’est très bien
+# 1783796797
+
+= moyenne-titre 96 3
+c'est oublié. tu restes « toi », c'est très bien
+| 91 c’est oublié. tu
+| 86 restes « toi »,
+| 90 c’est très bien
+# 2672348000
+
+= moyenne-titre 180 0
+✦ tout propre !
+| 91 ✦ tout propre !
+# 2814745179
+
+= moyenne-titre 96 3
+✦ tout propre !
+| 91 ✦ tout propre !
+# 2814745179
+
+= moyenne-titre 180 0
+hmpf ! ☁
+| 50 hmpf ! ☁
+# 1184052030
+
+= moyenne-titre 96 3
+hmpf ! ☁
+| 50 hmpf ! ☁
+# 1184052030
+
+= moyenne-titre 180 0
++12 po · niveau 4 ✓
+| 117 +12 po · niveau 4 ✓
+# 117485165
+
+= moyenne-titre 96 3
++12 po · niveau 4 ✓
+| 90 +12 po · niveau
+| 21 4 ✓
+# 1555803559
+
+= moyenne-titre 180 0
+je suis plein d'énergie ⚡, garde-le pour plus tard
+| 148 je suis plein d’énergie ⚡,
+| 143 garde-le pour plus tard
+# 105699658
+
+= moyenne-titre 96 3
+je suis plein d'énergie ⚡, garde-le pour plus tard
+| 72 je suis plein
+| 70 d’énergie ⚡,
+| 88 garde-le pour…
+# 2617003674
+
+= moyenne-titre 180 0
+la pierre de calme retient l'évolution (clic droit → Évolution pour la laisser faire)
+| 156 la pierre de calme retient
+| 141 l’évolution (clic droit →
+| 149 Évolution pour la laisser
+| 33 faire)
+# 1692603911
+
+= moyenne-titre 96 3
+la pierre de calme retient l'évolution (clic droit → Évolution pour la laisser faire)
+| 70 la pierre de
+| 80 calme retient
+| 93 l’évolution (cli…
+# 3598230852
+
+= moyenne-titre 150 0
+bonne semaine ! j'ai mis des chaussettes neuves. enfin, je n'ai pas de chaussettes
+| 140 bonne semaine ! j’ai mis
+| 150 des chaussettes neuves.
+| 120 enfin, je n’ai pas de
+| 74 chaussettes
+# 1210262152
+
+= moyenne-titre 150 0
+c'est le soir ! j'ai voulu éteindre la lumière, je n'ai pas trouvé l'interrupteur
+| 141 c’est le soir ! j’ai voulu
+| 133 éteindre la lumière, je
+| 91 n’ai pas trouvé
+| 82 l’interrupteur
+# 2692028128
+
+= moyenne-titre 150 0
+te revoilà ! la nuit a été longue, j'ai compté les moutons de l'écran de veille
+| 146 te revoilà ! la nuit a été
+| 136 longue, j’ai compté les
+| 134 moutons de l’écran de
+| 31 veille
+# 1371374596
+
+= moyenne-titre 150 0
+tu as bien avancé, je crois. je ne comprends pas tout, mais ça avait l'air bien
+| 127 tu as bien avancé, je
+| 136 crois. je ne comprends
+| 140 pas tout, mais ça avait
+| 52 l’air bien
+# 1775520142
+
+= moyenne-titre 150 0
+coucou. j'ai compté les pixels de l'écran pendant la nuit. il y en a beaucoup
+| 138 coucou. j’ai compté les
+| 100 pixels de l’écran
+| 149 pendant la nuit. il y en a
+| 55 beaucoup
+# 54467713
+
+= moyenne-titre 150 0
+c'est la rentrée ! j'ai taillé mes crayons. je n'en ai pas, mais l'idée y est
+| 127 c’est la rentrée ! j’ai
+| 130 taillé mes crayons. je
+| 149 n’en ai pas, mais l’idée y
+| 19 est
+# 3349135450
+
+= moyenne-titre 150 0
+l'hiver commence aujourd'hui. c'est la nuit la plus longue, on se tient chaud
+| 102 l’hiver commence
+| 147 aujourd’hui. c’est la nuit
+| 126 la plus longue, on se
+| 68 tient chaud
+# 1710009200
+
+= moyenne-titre 150 0
+tu te souviens de Grumeau ? je parie qu'il a encore quatre secondes de retard
+| 106 tu te souviens de
+| 143 Grumeau ? je parie qu’il
+| 97 a encore quatre
+| 118 secondes de retard
+# 4293402777
+
+= moyenne-titre 150 0
+bonjour ! j'ai gardé ta place au chaud
+| 130 bonjour ! j’ai gardé ta
+| 90 place au chaud
+# 3521806910
+
+= moyenne-titre 150 0
+une nouvelle semaine ensemble. j'ai hâte de voir ce qu'on en fait
+| 127 une nouvelle semaine
+| 131 ensemble. j’ai hâte de
+| 124 voir ce qu’on en fait
+# 2537378551
+
+= moyenne-titre 150 0
+te revoilà ! oh, comme je suis content
+| 148 te revoilà ! oh, comme je
+| 75 suis content
+# 2675781607
+
+= moyenne-titre 150 0
+c'est vendredi ! bon week-end bientôt
+| 119 c’est vendredi ! bon
+| 104 week-end bientôt
+# 2009333163
+
+= moyenne-titre 150 0
+ça sent la crêpe quelque part. ou alors je l'imagine très fort
+| 100 ça sent la crêpe
+| 150 quelque part. ou alors je
+| 111 l’imagine très fort
+# 596405130
+
+= moyenne-titre 150 0
+brr ! même mon antenne a la chair de poule
+| 143 brr ! même mon antenne
+| 113 a la chair de poule
+# 2744940411
+
+= moyenne-titre 150 0
+je garde nos petits moments dans ma tête. il y a de la place
+| 116 je garde nos petits
+| 139 moments dans ma tête.
+| 102 il y a de la place
+# 1049291294
+
+= moyenne-titre 150 0
+courage, aventurier ! je garde le bureau pendant ta quête
+| 142 courage, aventurier ! je
+| 148 garde le bureau pendant
+| 51 ta quête
+# 713624754
+
+= moyenne-titre 200 4
+La Grande Panne
+| 100 La Grande Panne
+# 1995318922
+
+= moyenne-titre 200 4
+La Citadelle du nuage
+| 130 La Citadelle du nuage
+# 2348508292
+
+= moyenne-titre 200 4
+« Pilou, stagiaire. Pause déjeuner. Retour à 13 h 38. » Tu as choisi de ne jamais relancer l'heure.
+| 144 « Pilou, stagiaire. Pause
+| 196 déjeuner. Retour à 13 h 38. » Tu
+| 188 as choisi de ne jamais relancer
+| 44 l’heure.
+# 949278966
+
+= moyenne-titre 200 4
+L'école des rainettes
+| 129 L’école des rainettes
+# 3885361707
+
+= moyenne-titre 200 4
+La dernière nuit
+| 96 La dernière nuit
+# 1218053676
+
+= moyenne-titre 200 4
+Il a plu sur le toit de la halte. Le vieux coq de fer a tourné, pour la première fois depuis des années.
+| 185 Il a plu sur le toit de la halte.
+| 179 Le vieux coq de fer a tourné,
+| 196 pour la première fois depuis des
+| 44 années.
+# 2064486456
+
+= moyenne-titre 200 4
+L'atelier de Basile
+| 110 L’atelier de Basile
+# 388230536
+
+= moyenne-titre 200 4
+La nuit des six bateaux
+| 142 La nuit des six bateaux
+# 2380042582
+
+= moyenne-titre 40 0
+anticonstitutionnellement
+| 36 antico
+| 35 nstitu
+| 40 tionnel
+| 39 lement
+# 2271745501
+
+= moyenne-titre 60 0
+demi-tour, arc-en-ciel et grand-mère
+| 60 demi-tour,
+| 45 arc-en-
+| 38 ciel et
+| 39 grand-
+| 28 mère
+# 4049718653
+
+= moyenne-titre 0 0
+deux  espaces\net un retour
+| 81 deux espaces
+| 75 et un retour
+# 1621213769
+
+= moyenne-titre 100 0
+
+| 0 
+# 2166136261
+
+= moyenne-titre 80 0
+😀 hors police ♥
+| 78 😀 hors police
+| 8 ♥
+# 3354701662
+
+= moyenne-titre 70 0
+« oui » ; « non » : « peut-être ? »
+| 46 « oui » ;
+| 49 « non » :
+| 43 « peut-
+| 48 être ? »
+# 521882459
+
+= moyenne-titre 30 0
+tu m'as appelé ? je fais demi-tour !
+| 12 tu
+| 26 m’as
+| 27 appe
+| 22 lé ?
+| 10 je
+| 22 fais
+| 25 demi
+| 5 -
+| 19 tou
+| 12 r !
+# 2096320560
+
+= moyenne-titre 12 0
+« étroit » !
+| 6 «
+| 11  é
+| 11 tr
+| 9 oi
+| 5 t
+| 4  
+| 6 »
+| 7  !
+# 312327187

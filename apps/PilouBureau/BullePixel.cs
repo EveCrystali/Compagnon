@@ -25,6 +25,7 @@ public sealed partial class FenetrePilou
         PhysiqueParUnite = () => _kBulle * Finesse.Dpi,
         MaxLignes = lignes,
         Titre = gras,
+        Famille = _renduBulle.Police,
     };
 
     // Une ligne : un signe (forme et couleur), un nom en gras, puis l'état. Le nom prend la place que l'état lui laisse
@@ -32,7 +33,7 @@ public sealed partial class FenetrePilou
     private FrameworkElement LigneBulle(string signe, Brush couleurSigne, string nom, string texte, Brush couleurTexte,
         bool texteGras = false)
     {
-        var l = new LignePixel { Margin = new Thickness(0, 1, 0, 0) };
+        var l = new LignePixel { Margin = new Thickness(0, 1, 0, 0), NomMin = Math.Round(LignePixel.NomMinTexte * _renduBulle.Facteur) };
         if (signe != "")
         {
             l.Signe = TexteBulle(Statut.SigneBulle(signe), couleurSigne, gras: true);
@@ -69,7 +70,9 @@ public sealed partial class FenetrePilou
 // NomMin, coupé par « … »), puis l'état.
 public sealed class LignePixel : Panel
 {
-    public const double NomMin = 40;
+    public const double NomMinTexte = 40;
+
+    public double NomMin { get; set; } = NomMinTexte;
 
     private FrameworkElement? _signe, _nom, _etat;
 

@@ -395,7 +395,7 @@ def largeur_glyphe(c, police):
     if c in police["vides"]:
         return police["vides"][c]
     gl = police["glyphes"].get(c)
-    return len(gl[1][0]) if gl and gl[1] else INCONNU if gl is None else 0
+    return len(gl[1][0]) if gl and gl[1] else police.get("inconnu", INCONNU) if gl is None else 0
 
 
 def largeur(s, police):
@@ -568,14 +568,15 @@ def ecrire_police(police, echelle, chemin):
         "# Commune au PC (PolicePixel.cs) et à Android (PolicePixel.java). Voir docs/POLICE.md.",
         "#",
         "# En-tête : echelle, hauteur (rangées), ligne (pas d'une ligne, en pixels 1×), chasse, inconnu (case d'un",
-        "# caractère sans dessin). Puis un glyphe par bloc : « @ <code hexadécimal> <largeur 1×> <rangée du haut> »,",
+        "# caractère sans dessin), base (première rangée 1× sous la ligne de base). Puis un glyphe par bloc : « @ <code hexadécimal> <largeur 1×> <rangée du haut> »,",
         "# ses rangées ('#' encre, '.' vide ; largeur × echelle pixels), une ligne vide. Enfin le crénage :",
         "# « ~ <code> <code> <écart> ».",
         "echelle %d" % echelle,
-        "hauteur %d" % (HAUTEUR * echelle),
+        "hauteur %d" % (police.get("hauteur", HAUTEUR) * echelle),
         "ligne %d" % police["ligne"],
         "chasse %d" % police["chasse"],
-        "inconnu %d" % INCONNU,
+        "inconnu %d" % police.get("inconnu", INCONNU),
+        "base %d" % police.get("base", BASE),
         "",
     ]
     for c in sorted(police["glyphes"], key=ord):
@@ -627,6 +628,7 @@ def lire_police(chemin):
             meta[k] = int(v)
         i += 1
     return {"glyphes": gl, "vides": vides, "crenage": cren, "chasse": meta["chasse"], "ligne": meta["ligne"],
+            "inconnu": meta.get("inconnu", INCONNU),
             "echelle": meta["echelle"]}
 
 
@@ -846,6 +848,10 @@ def fichiers():
     ecrire_police(texte, 2, os.path.join(DOSSIER, "texte2x.txt"))
     ecrire_police(titre, 1, os.path.join(DOSSIER, "titre.txt"))
     ecrire_police(titre, 2, os.path.join(DOSSIER, "titre2x.txt"))
+    import police_moyenne as M
+    for pol in (M.police_moyenne(), M.police_moyenne_titre()):
+        ecrire_police(pol, 1, os.path.join(DOSSIER, pol["nom"] + ".txt"))
+        ecrire_police(pol, 2, os.path.join(DOSSIER, pol["nom"] + "2x.txt"))
 
 
 def reference():
@@ -856,7 +862,12 @@ def reference():
     for t, w, n in cas_reference():
         assert mettre_en_page(t, relu, w, n) == mettre_en_page(t, texte, w, n), t
         assert empreinte(mettre_en_page(t, relu, w, n), relu) == empreinte(mettre_en_page(t, texte, w, n), texte), t
-    ecrire_reference([("texte", texte), ("titre", titre)])
+    import police_moyenne as M
+    moyenne = M.police_moyenne()
+    relu = lire_police(os.path.join(DOSSIER, "moyenne.txt"))
+    for t, w, n in cas_reference():
+        assert mettre_en_page(t, relu, w, n) == mettre_en_page(t, moyenne, w, n), t
+    ecrire_reference([("texte", texte), ("titre", titre), ("moyenne", moyenne), ("moyenne-titre", M.police_moyenne_titre())])
 
 
 def main():

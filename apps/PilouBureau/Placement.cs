@@ -192,59 +192,87 @@ public static class Placement
     // suivait l'échelle de Pilou : à petite taille ou en dessin fin, elle passait sous le plancher de lisibilité
     // (docs/STYLE.md) ; elle n'en dépend plus.
 
-    // Crans : la taille voulue d'un pixel de police de la bulle, en unités d'écran. La police a une hauteur d'x de 5 pixels :
-    // à 100 %, 5, 10, 15 ou 20 px. « Normale », le défaut, est le « corps » du guide de style (au-dessus du plancher de
-    // lisibilité) ; « petite » passe dessous, au choix de chacun. Les valeurs enregistrées depuis #174 (2, 3, 4) gardent
-    // leur nom et leur rendu.
-    public static readonly (string Nom, double Taille)[] CransBulle =
-        { ("Petite", 1.0), ("Normale", 2.0), ("Grande", 3.0), ("Très grande", 4.0) };
-    public const double DefautBulle = 2.0;
+    // Crans : la hauteur d'x voulue, rapportée à la police « texte » (Taille 1 = 5 unités). À 100 % : 5, 7, 10, 15 px.
+    // « Normale », le défaut, tient le plancher de lisibilité ; « petite » passe dessous, au choix de chacun. Valeurs
+    // enregistrées : 2 et 3 gardent leur rendu (« grande », « très grande ») ; 4 (20 px, qui n'existe plus) prend le
+    // cran le plus proche.
+    public readonly record struct CranBulle(string Nom, double Taille);
 
-    // La bulle d'avant écrivait un pixel de police sur 1,3 unité : ses mesures (bord 3, marges 10, texte 12,5, largeur
-    // 372) se ramènent en pixels de police par ce rapport, pour garder ses proportions.
+    public static readonly CranBulle[] CransBulle =
+        { new("Petite", 1.0), new("Normale", 1.4), new("Grande", 2.0), new("Très grande", 3.0) };
+    public const double DefautBulle = 1.4;
+
+    public static CranBulle Cran(double? taille) =>
+        CransBulle.OrderBy(c => Math.Abs(c.Taille - (taille ?? DefautBulle))).ThenBy(c => c.Taille).First();
+
+    // Rendu d'un cran sur un écran : la police (« texte », hauteur d'x 5 ; « moyenne », 7 : son facteur est hauteur ÷ 5)
+    // et le nombre entier de pixels physiques par pixel de police dont la hauteur d'x est la plus proche de la taille
+    // voulue, toujours plus grande que celle du cran d'avant. À 100 % : texte 1, moyenne 1, texte 2, texte 3 ; à 125 % :
+    // moyenne 1, texte 2, moyenne 2, texte 4.
+    public readonly record struct RenduBulle(string Police, int Pixels, double Facteur)
+    {
+        public double HauteurPhysique => 5 * Facteur * Pixels;
+    }
+
+    private static readonly (string Police, double Facteur)[] PolicesBulle = { ("texte", 1), ("moyenne", 1.4) };
+
+    public static RenduBulle Rendu(double? taille, double dpi)
+    {
+        if (!(dpi > 0)) dpi = 1;
+        var voulu = Cran(taille);
+        double avant = 0;
+        RenduBulle choisi = new("texte", 1, 1);
+        foreach (var c in CransBulle)
+        {
+            double cible = 5 * c.Taille * dpi;
+            // Le défaut et au-dessus : jamais sous le plancher de lisibilité (7 unités de hauteur d'x, 5 % de tolérance).
+            double plancher = c.Taille >= DefautBulle ? 5 * DefautBulle * dpi * 0.95 : 0;
+            choisi = PolicesBulle
+                .SelectMany(p => Enumerable.Range(1, 40).Select(n => new RenduBulle(p.Police, n, p.Facteur)))
+                .Where(r => r.HauteurPhysique > avant + 1e-9 && r.HauteurPhysique >= plancher - 1e-9)
+                .OrderBy(r => Math.Round(Math.Abs(r.HauteurPhysique - cible), 6)).ThenBy(r => r.HauteurPhysique)
+                .First();
+            avant = choisi.HauteurPhysique;
+            if (c == voulu) return choisi;
+        }
+        return choisi;
+    }
+
+    // Hauteur d'x à l'écran (unités) d'un cran.
+    public static double HauteurXBulle(double? taille, double dpi) => Rendu(taille, dpi).HauteurPhysique / (dpi > 0 ? dpi : 1);
+
+    // Échelle de la bulle (pixels de bulle = pixels de police → unités d'écran).
+    public static double EchelleBulle(double? tailleBulle, double dpi) =>
+        Rendu(tailleBulle, dpi).Pixels / (dpi > 0 ? dpi : 1);
+
+    // La bulle d'avant écrivait un pixel de police sur 1,3 unité : ses mesures (bord 3, marges 10) se ramènent en pixels
+    // de police par ce rapport, puis au facteur du cran (la police moyenne a des pixels plus petits à hauteur égale).
     public const double UniteAvant = 1.3;
-    // Largeur maximale de la bulle, en pixels de police : environ 36 caractères (5 pixels en moyenne, espace comprise).
-    // Au-delà, une phrase passe à la ligne et un nom de session se coupe par « … ».
-    public const double LargeurMaxBulle = 180;
 
-    // Épaisseur (ou arrondi) d'avant, en unités, ramenée en pixels de bulle entiers (au moins 1).
-    public static int EnPixelsBulle(double avant) => Math.Max(1, (int)Math.Round(avant / UniteAvant, MidpointRounding.AwayFromZero));
+    // Largeur maximale de la bulle, en pixels de police : environ 36 caractères (5 pixels en moyenne, espace comprise ;
+    // le facteur pour la police moyenne). Au-delà, une phrase passe à la ligne et un nom de session se coupe par « … ».
+    public static double LargeurMaxBulle(double facteur = 1) => Math.Round(180 * facteur);
+
+    // Épaisseur (ou arrondi, marge) d'avant, en unités, ramenée en pixels de bulle entiers (au moins 1).
+    public static int EnPixelsBulle(double avant, double facteur = 1) =>
+        Math.Max(1, (int)Math.Round(avant / UniteAvant * facteur, MidpointRounding.AwayFromZero));
 
     // Descente de la bulle sous sa rangée, jusqu'au-dessus de l'antenne (la scène garde une marge vide en haut).
     public const double DescenteBulle = MargeY + 6 * PA;
 
-    // Pixels physiques par pixel de bulle pour un cran : l'entier le plus proche de la taille voulue, et toujours un
-    // de plus que le cran d'avant (les crans restent distincts à toutes les échelles).
-    public static int PixelsBulle(double taille, double dpi)
-    {
-        if (!(dpi > 0)) dpi = 1;
-        int n = 0;
-        foreach (var (_, t) in CransBulle)
-        {
-            n = Math.Max(n + 1, (int)Math.Round(t * dpi, MidpointRounding.AwayFromZero));
-            if (t >= taille - 1e-9) break;
-        }
-        return n;
-    }
-
-    // Échelle de la bulle (pixels de bulle → unités d'écran).
-    public static double EchelleBulle(double? tailleBulle, double dpi)
-    {
-        if (!(dpi > 0)) dpi = 1;
-        return PixelsBulle(tailleBulle ?? DefautBulle, dpi) / dpi;
-    }
-
     // s : échelle de la bulle rapportée à celle de Pilou (EchelleBulle / K). Place ajoutée à la fenêtre (en unités
-    // avant K) pour que la bulle garde la hauteur et la largeur d'avant, en pixels de police : au-dessus, et du côté
-    // de la place (à droite de Pilou s'il est à gauche de son écran, à gauche sinon). Pilou ne bouge pas.
-    public static double SurplusBulle(double s) => Math.Max(0, Math.Ceiling((HauteurBulle + DescenteBulle) * (s / UniteAvant - 1)));
+    // avant K) pour que la bulle garde sa hauteur d'avant et sa largeur maximale : au-dessus, et du côté de la place
+    // (à droite de Pilou s'il est à gauche de son écran, à gauche sinon). Pilou ne bouge pas.
+    public static double SurplusBulle(double s, double facteur = 1) =>
+        Math.Max(0, Math.Ceiling((HauteurBulle + DescenteBulle) * (s * facteur / UniteAvant - 1)));
 
-    public static double ElargiBulle(double s) => Math.Max(0, Math.Ceiling(LargeurMaxBulle * s + 8 - LargeurBase));
+    public static double ElargiBulle(double s, double facteur = 1) =>
+        Math.Max(0, Math.Ceiling(LargeurMaxBulle(facteur) * s + 8 - LargeurBase));
 
     // Largeur maximale de la bulle, en pixels de bulle, d'après la place sur l'écran (en unités d'écran) depuis le bord
     // de la fenêtre côté Pilou : comme avant, 4 d'air et 60 au moins.
-    public static double LargeurBulleEcran(double place, double echelleBulle) =>
-        Math.Max(60 / UniteAvant, Math.Min(LargeurMaxBulle, (place - 4) / echelleBulle));
+    public static double LargeurBulleEcran(double place, double echelleBulle, double facteur = 1) =>
+        Math.Max(Math.Round(60 / UniteAvant * facteur), Math.Min(LargeurMaxBulle(facteur), (place - 4) / echelleBulle));
 
     // Pointe : 7 cellules de 2 pixels de bulle (9 avec son contour). Sa marge depuis le bord de la bulle côté Pilou la
     // pose sur l'antenne à toutes les échelles, comme avant (centre à LargeurScene / 2 + 1,5 du bord de la fenêtre).

@@ -2,7 +2,7 @@
 # Commune au PC (PolicePixel.cs) et à Android (PolicePixel.java). Voir docs/POLICE.md.
 #
 # En-tête : echelle, hauteur (rangées), ligne (pas d'une ligne, en pixels 1×), chasse, inconnu (case d'un
-# caractère sans dessin). Puis un glyphe par bloc : « @ <code hexadécimal> <largeur 1×> <rangée du haut> »,
+# caractère sans dessin), base (première rangée 1× sous la ligne de base). Puis un glyphe par bloc : « @ <code hexadécimal> <largeur 1×> <rangée du haut> »,
 # ses rangées ('#' encre, '.' vide ; largeur × echelle pixels), une ligne vide. Enfin le crénage :
 # « ~ <code> <code> <écart> ».
 echelle 2
@@ -10,6 +10,7 @@ hauteur 24
 ligne 13
 chasse 1
 inconnu 6
+base 10
 
 @ 0020 3 0
 

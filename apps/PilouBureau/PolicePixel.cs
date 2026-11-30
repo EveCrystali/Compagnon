@@ -20,6 +20,7 @@ public sealed class PolicePixel
     public int Ligne { get; private set; } = 12;     // pas d'une ligne, en pixels 1×
     public int Chasse { get; private set; } = 1;
     public int Inconnu { get; private set; } = 6;    // case d'un caractère sans dessin (la police système le dessine)
+    public int Base { get; private set; } = 10;      // première rangée 1× sous la ligne de base
 
     private const string AvantFine = "!?;:»›";
     private const string ApresFine = "«‹";
@@ -56,6 +57,7 @@ public sealed class PolicePixel
                     case "ligne": p.Ligne = v; break;
                     case "chasse": p.Chasse = v; break;
                     case "inconnu": p.Inconnu = v; break;
+                    case "base": p.Base = v; break;
                 }
             }
         }

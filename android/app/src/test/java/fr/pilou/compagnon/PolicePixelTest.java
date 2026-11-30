@@ -74,13 +74,13 @@ public class PolicePixelTest {
     /** « déjà », « toujours » : le j laisse le même blanc qu'un i après la lettre d'avant (son crochet passe dessous). */
     @Test
     public void leJNeLaissePasPlusDeBlancQuUnI() {
-        for (PolicePixel p : new PolicePixel[]{PolicePixel.texte(), PolicePixel.ressource("titre")}) {
+        for (PolicePixel p : new PolicePixel[]{PolicePixel.texte(), PolicePixel.ressource("titre"), PolicePixel.ressource("moyenne"), PolicePixel.ressource("moyenne-titre")}) {
             for (char c : "aeéouàdnstxzr".toCharArray())
                 assertEquals("« " + c + "j »", blanc(p, c, 'i'), blanc(p, c, 'j'));
         }
     }
 
-    /** Colonnes vides entre la lettre a et l'œil de la lettre b (rangées 5 à 10, sans point ni crochet). */
+    /** Colonnes vides entre la lettre a et l'œil de la lettre b (de la rangée du haut du x à la ligne de base, sans point ni crochet). */
     private static int blanc(PolicePixel p, char a, char b) {
         java.util.Set<Long> seul = new java.util.HashSet<>();
         int droite = Integer.MIN_VALUE;
@@ -90,7 +90,7 @@ public class PolicePixelTest {
         }
         int gauche = Integer.MAX_VALUE;
         for (int[] q : p.pixels(java.util.Collections.singletonList("" + a + b)))
-            if (!seul.contains(((long) q[0] << 32) | (q[1] & 0xffffffffL)) && q[1] >= 5 && q[1] <= 10)
+            if (!seul.contains(((long) q[0] << 32) | (q[1] & 0xffffffffL)) && q[1] >= p.glyphe('x').haut && q[1] <= p.base)
                 gauche = Math.min(gauche, q[0]);
         return gauche - droite - 1;
     }
@@ -101,7 +101,7 @@ public class PolicePixelTest {
      */
     @Test
     public void aucuneLettreNEstUnPave() {
-        for (String nom : new String[]{"texte", "titre", "texte2x", "titre2x"}) {
+        for (String nom : new String[]{"texte", "titre", "texte2x", "titre2x", "moyenne", "moyenne-titre", "moyenne2x", "moyenne-titre2x"}) {
             PolicePixel p = PolicePixel.ressource(nom);
             for (int c = 0x21; c < 0x2000; c++) {
                 PolicePixel.Glyphe g = p.glyphe(c);
