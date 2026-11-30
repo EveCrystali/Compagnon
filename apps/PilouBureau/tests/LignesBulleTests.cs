@@ -40,10 +40,10 @@ public class LignesBulleTests
     public void Un_nom_long_se_coupe_par_des_points_de_suspension()
     {
         var p = PolicePixel.Titre!;
-        var lignes = p.Couper("un-tres-long-nom-de-dossier-de-travail", 110, 1);
+        var lignes = p.Couper("un-tres-long-nom-de-dossier-de-travail", 90, 1);
         Assert.Single(lignes);
         Assert.EndsWith("…", lignes[0]);
-        Assert.True(p.Largeur(lignes[0]) <= 110);
+        Assert.True(p.Largeur(lignes[0]) <= 90);
     }
 
     private static string Racine()

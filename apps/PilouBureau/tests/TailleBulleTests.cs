@@ -12,7 +12,7 @@ public class TailleBulleTests
     public void Sans_reglage_la_bulle_prend_le_cran_Normale_quelle_que_soit_la_taille_de_Pilou()
     {
         Assert.Null(new Reglages().TailleBulle);
-        Assert.Equal(("Normale", Placement.DefautBulle), Placement.CransBulle[0]);
+        Assert.Equal(("Normale", Placement.DefautBulle), Placement.CransBulle[1]);
         foreach (var dpi in Dpis)
             Assert.Equal(Placement.EchelleBulle(Placement.DefautBulle, dpi), Placement.EchelleBulle(null, dpi));
     }
@@ -36,17 +36,20 @@ public class TailleBulleTests
     }
 
     // Plancher de docs/STYLE.md : aucun texte courant sous 7 unités de hauteur d'x. La police de la bulle a une hauteur
-    // d'x de 5 pixels ; le texte des sessions (Segoe UI, hauteur d'x ≈ 0,5 em) est écrit à 12,5 / 1,3 pixels de bulle.
+    // d'x de 5 pixels. Le défaut et tout cran au-dessus le respectent ; « petite » est un choix de chacun, en dessous.
     [Fact]
-    public void Aucun_cran_ne_passe_sous_le_plancher_de_lisibilite()
+    public void Le_defaut_respecte_le_plancher_de_lisibilite_et_petite_reste_au_pixel_entier()
     {
         foreach (var dpi in Dpis)
-            foreach (var (nom, t) in Placement.CransBulle)
-            {
-                double k = Placement.EchelleBulle(t, dpi);
-                Assert.True(5 * k >= 7, $"police pixel, {nom} à {dpi:P0} : hauteur d'x {5 * k}");
-                Assert.True(0.5 * 11.5 / Placement.UniteAvant * k >= 7, $"texte des sessions, {nom} à {dpi:P0}");
-            }
+        {
+            foreach (var (nom, t) in Placement.CransBulle.Where(c => c.Taille >= Placement.DefautBulle))
+                Assert.True(5 * Placement.EchelleBulle(t, dpi) >= 7, $"{nom} à {dpi:P0} : hauteur d'x {5 * Placement.EchelleBulle(t, dpi)}");
+            Assert.True(Placement.PixelsBulle(1.0, dpi) >= 1);
+        }
+        // Les valeurs enregistrées depuis #174 gardent leur nom.
+        Assert.Equal("Normale", Placement.CransBulle.Single(c => c.Taille == 2.0).Nom);
+        Assert.Equal("Grande", Placement.CransBulle.Single(c => c.Taille == 3.0).Nom);
+        Assert.Equal("Très grande", Placement.CransBulle.Single(c => c.Taille == 4.0).Nom);
     }
 
     [Fact]

@@ -114,7 +114,10 @@ Dernière mise à jour : 28 novembre 2026.
   taille de Pilou (petit Pilou ou dessin fin la faisaient passer sous le plancher de lisibilité : texte des sessions
   illisible sur le PC d'Antoine). Réglage « Taille de la bulle » (normale par défaut, grande, très grande), en pixels
   entiers à toutes les échelles ; même « normale » passe le plancher. Fusionné (#174). Puis toutes ses lignes en police
-  pixel (`claude/bulle-lignes-pixel`) : une seule écriture, signes d'état en icônes du guide, noms longs coupés. Vaut pour toutes les bulles de Pilou sur le
+  pixel (#175) : une seule écriture, signes d'état en icônes du guide, noms longs coupés. Puis (`claude/taille-bulle-2`,
+  retour d'Antoine : « super grosse ») : quatre crans (petite 5 px, normale 10, grande 15, très grande 20 de hauteur
+  d'x à 100 %), bulle resserrée (quatre sessions, 36 caractères, marges serrées) : 446 × 254 → 358 × 204 px à sept
+  sessions. Ensuite : une police « moyenne » (hauteur d'x 7) pour un cran à 7 px (`claude/police-moyenne`). Vaut pour toutes les bulles de Pilou sur le
   bureau. Testé (tests, neuf combinaisons filmées dans l'exe d'essai à 100 %). Pas fait : la bulle flottante d'Android,
   la bulle de l'ami en visite (`FenetreInvite`).
 
