@@ -14,6 +14,7 @@ public sealed partial class FenetrePilou
     {
         menu.Items.Clear();
         menu.Items.Add(BandeauBoutique());
+        menu.Items.Add(RangeeRaccourcis(menu)); // pêcher, cuisiner, au hasard, travail (MenuRaccourcis.cs)
 
         var moments = MomentsMaintenant();
         if (moments.Count > 0)
@@ -183,7 +184,9 @@ public sealed partial class FenetrePilou
     {
         var e = SoinsMaintenant();
         var m = Signe(Entree(PlanMenu.TitreSoin(EtatSoinsCourt(), dansLeMoment), PrendreSoin), PlanMenu.Soin.Signe);
-        m.ToolTip = Soins.Resume(e) + "\nUn clic : repas, toilette et câlin. Pour une caresse : un clic sur Pilou.";
+        // Le chiffre de la bouderie est ici, sur demande, et nulle part ailleurs (il ressemblait à un reproche chiffré).
+        m.ToolTip = Soins.Resume(e) + (Soins.Boudeur(e) ? "\nTant qu'il boude, ses gains d'XP et de pièces sont à ×0,6." : "")
+                    + "\nUn clic : repas, toilette et câlin. Pour une caresse : un clic sur Pilou.";
         return m;
     }
 
@@ -335,6 +338,7 @@ public sealed partial class FenetrePilou
     private MenuItem PorteSeMontre()
     {
         var m = Signe(new MenuItem { Header = PlanMenu.SeMontre.Titre }, PlanMenu.SeMontre.Signe);
+        ChoixAPlat(m, PlanMenu.TitreBureau, PlanMenu.ChoixBureau.ToArray(), _reglages.ModeBureau, v => _reglages.ModeBureau = v);
         ChoixAPlat(m, "Bulle", new[] { ("Détaillée", ModeBulle.Detaillee), ("Compacte (détail au survol)", ModeBulle.Compacte), ("Seulement quand on t'attend", ModeBulle.Masquee) },
             _reglages.Bulle, v => _reglages.Bulle = v);
         AvecPresence(e => ChoixAPlat(m, "Il me parle", new[] { ("Peu (un mot par jour)", "peu"), ("Normalement (trois mots par jour au plus)", "normal"), ("Jamais", "jamais") },

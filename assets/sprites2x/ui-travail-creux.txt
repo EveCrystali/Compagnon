@@ -1,0 +1,31 @@
+# icône d'interface (docs/STYLE.md) : travail-creux
+id: ui-travail-creux
+slot: objet
+ancre: aucun
+decalage: 0 0
+palette: a=#1c2128 b=#f69d50
+images:
+........................
+........................
+........aaaaaaaa........
+.......aaaaaaaaaa.......
+......aa........aa......
+......aa........aa......
+..aaaaaaaaaaaaaaaaaaaa..
+.aaaaaaaaaaaaaaaaaaaaaa.
+aaa..................aaa
+aa....................aa
+aa....................aa
+aa....................aa
+aa........bbbb........aa
+aa........bbbb........aa
+aa....................aa
+aa....................aa
+aa....................aa
+aa....................aa
+aa....................aa
+aaa..................aaa
+.aaaaaaaaaaaaaaaaaaaaaa.
+..aaaaaaaaaaaaaaaaaaaa..
+........................
+........................

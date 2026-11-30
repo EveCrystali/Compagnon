@@ -101,6 +101,12 @@ Dernière mise à jour : 28 novembre 2026.
   s'installe ; clic gauche, clic droit ; l'Aventure), jamais pendant la saisie, une seule fois ; sur Android, une ligne
   discrète sur l'Accueil, qui part à la première caresse. Page joueur [MODE-EMPLOI.md](MODE-EMPLOI.md), rangée comme
   le menu, liée du README et de *Réglages ▸ Mode d'emploi…*. Film : `docs/maquettes/premiere-minute/`.
+- **Bandeau mince, raccourcis et mode travail** (Windows) : plus d'encart au survol ; le bandeau (niveau, XP, pièces)
+  ne vit qu'en tête du menu, en deux lignes (environ 50 px au lieu de près de 100). Au survol, la bulle montre les
+  sessions et l'activité en cours. Sous le bandeau, une rangée de raccourcis : pêcher, cuisiner, au hasard, travail.
+  « Pilou au bureau : complet / travail » (`ModeTravail.cs`) : en travail, seuls les signaux de travail font bulle ou
+  son ; le reste attend. La bouderie est dite sans chiffre (le ×0,6 est dans l'infobulle de « Prendre soin »). Pas
+  encore sur Android.
 - **Menu clic droit « Sept portes »** (Windows, docs/AUDIT-MENU.md) : 14 lignes stables au premier niveau au lieu de 39
   (sept portes par intention, un signe de forme chacune), une zone « En ce moment » de deux lignes au plus, titres de
   section, rond pour les choix exclusifs et carré pour les cases. Rien n'est perdu (table ancien → nouveau dans la PR).

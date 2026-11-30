@@ -537,3 +537,20 @@ prennent pas le focus (`Focusable = false`), vérifié dans le code, pas au clav
 
 « Version 0.8.0 » dans Réglages : seulement l'exe construit sur place (`<Version>0.8.0</Version>` du `.csproj`) ; la
 publication passe `-p:Version=0.9.n` (`release.yml`), la version installée affiche donc le bon numéro.
+
+### Ajouts du 30 novembre 2026 (Antoine)
+
+- **Bandeau mince** en tête du menu (et dans l'encart du survol) : deux lignes au lieu de près de cinq.
+- **Rangée de raccourcis** juste sous le bandeau, une seule ligne de plus au premier niveau : `Pêcher`, `Cuisiner`,
+  `Au hasard`, `Travail : oui / non`. Un raccourci, pas un déménagement : les mêmes entrées restent dans « Jouer ▸ » et
+  « Il se montre ▸ ». Un jeu fermé par le niveau est grisé avec son niveau ; la bascule « Travail » change d'état sans
+  fermer le menu (mallette pleine ou creuse, et le libellé).
+- **Il se montre ▸ Pilou au bureau** (complet / travail), tout en haut du sous-menu.
+
+| Ligne du premier niveau | Avant | Maintenant |
+|---|---|---|
+| Bandeau | ≈ 100 px | ≈ 50 px |
+| Raccourcis | — | 1 ligne (4 boutons) |
+| Portes et sortie | 13 | 13 |
+| Hauteur du menu, sans / avec deux lignes « En ce moment » | 444 / 533 px | 465 / 554 px |
+

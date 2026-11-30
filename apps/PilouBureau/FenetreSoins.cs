@@ -168,15 +168,6 @@ public sealed partial class FenetrePilou
         return (objets, true, dos);
     }
 
-    // Infobulle : « ☁ Pilou boude : gains ×0,6 » (ou amadoué), rien sinon.
-    private string HumeurSoins()
-    {
-        if (_profil.Soins.Base is null) return "";
-        var e = SoinsMaintenant();
-        return Soins.Amadoue(e) ? "\n☁ Pilou se laisse amadouer : gains ×0,6"
-            : Soins.Boudeur(e) ? "\n☁ Pilou boude : gains ×0,6" : "";
-    }
-
     // Les petites phrases de la bouderie : à l'entrée, à la réconciliation, et de loin en loin (8 à 15 min).
     private void SuivreHumeur()
     {
