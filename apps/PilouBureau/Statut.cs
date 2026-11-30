@@ -13,7 +13,8 @@ public sealed record Resume(int Attente, int Travail, int Fini, int Calme);
 public static class Statut
 {
     public const double FiniVisible = 2 * 3600_000;
-    public const int MaxLignes = 6;
+    // Au plus quatre sessions listées dans la bulle (celles qui t'attendent d'abord), puis « + N autres ».
+    public const int MaxLignes = 4;
     private static readonly string[] Roue = { "◐", "◓", "◑", "◒" };
 
     // Nom affiché d'une source : Claude, Codex, Cursor…

@@ -192,15 +192,20 @@ public static class Placement
     // suivait l'échelle de Pilou : à petite taille ou en dessin fin, elle passait sous le plancher de lisibilité
     // (docs/STYLE.md) ; elle n'en dépend plus.
 
-    // Crans : la taille voulue d'un pixel de police de la bulle, en unités d'écran. « Normale » est le « corps » du
-    // guide de style (2 : hauteur d'x de 10 px à 100 %, au-dessus du plancher de 7) : aucun cran ne descend dessous.
-    public static readonly (string Nom, double Taille)[] CransBulle = { ("Normale", 2.0), ("Grande", 3.0), ("Très grande", 4.0) };
+    // Crans : la taille voulue d'un pixel de police de la bulle, en unités d'écran. La police a une hauteur d'x de 5 pixels :
+    // à 100 %, 5, 10, 15 ou 20 px. « Normale », le défaut, est le « corps » du guide de style (au-dessus du plancher de
+    // lisibilité) ; « petite » passe dessous, au choix de chacun. Les valeurs enregistrées depuis #174 (2, 3, 4) gardent
+    // leur nom et leur rendu.
+    public static readonly (string Nom, double Taille)[] CransBulle =
+        { ("Petite", 1.0), ("Normale", 2.0), ("Grande", 3.0), ("Très grande", 4.0) };
     public const double DefautBulle = 2.0;
 
     // La bulle d'avant écrivait un pixel de police sur 1,3 unité : ses mesures (bord 3, marges 10, texte 12,5, largeur
     // 372) se ramènent en pixels de police par ce rapport, pour garder ses proportions.
     public const double UniteAvant = 1.3;
-    public static double LargeurMaxBulle => (LargeurBase - 8) / UniteAvant;
+    // Largeur maximale de la bulle, en pixels de police : environ 36 caractères (5 pixels en moyenne, espace comprise).
+    // Au-delà, une phrase passe à la ligne et un nom de session se coupe par « … ».
+    public const double LargeurMaxBulle = 180;
 
     // Épaisseur (ou arrondi) d'avant, en unités, ramenée en pixels de bulle entiers (au moins 1).
     public static int EnPixelsBulle(double avant) => Math.Max(1, (int)Math.Round(avant / UniteAvant, MidpointRounding.AwayFromZero));
@@ -234,7 +239,7 @@ public static class Placement
     // de la place (à droite de Pilou s'il est à gauche de son écran, à gauche sinon). Pilou ne bouge pas.
     public static double SurplusBulle(double s) => Math.Max(0, Math.Ceiling((HauteurBulle + DescenteBulle) * (s / UniteAvant - 1)));
 
-    public static double ElargiBulle(double s) => Math.Max(0, Math.Ceiling(LargeurBase * (s / UniteAvant - 1)));
+    public static double ElargiBulle(double s) => Math.Max(0, Math.Ceiling(LargeurMaxBulle * s + 8 - LargeurBase));
 
     // Largeur maximale de la bulle, en pixels de bulle, d'après la place sur l'écran (en unités d'écran) depuis le bord
     // de la fenêtre côté Pilou : comme avant, 4 d'air et 60 au moins.

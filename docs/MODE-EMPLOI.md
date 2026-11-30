@@ -59,7 +59,7 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 - **La boutique** : clic sur le bandeau en haut du menu. Rien de payant : les **pièces d'or** se gagnent en vivant
   (quêtes, niveaux, jeux). Le niveau ouvre les rangées.
 - **◐ Apparence ▸** : accessoire, couleur, ce qu'il porte (un clic retire l'objet), forme affichée (un stade déjà
-  atteint), taille (petit, normal, grand), **taille de la bulle** (normale, grande, très grande : le texte, le cadre
+  atteint), taille (petit, normal, grand), **taille de la bulle** (petite, normale, grande, très grande : le texte, le cadre
   et la pointe grandissent ensemble, quelle que soit la taille de Pilou, et la bulle reste accrochée à lui), dessin fin.
 - **★ Progrès ▸** : niveau et titres, évolution, quêtes du jour, métiers, succès, complicité. Rien ne baisse jamais.
 

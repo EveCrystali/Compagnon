@@ -10,14 +10,11 @@ namespace PilouBureau;
 // ligne chacune, coupées par « … » au bord. Un pixel de police = un pixel de bulle (Placement.EchelleBulle).
 public sealed partial class FenetrePilou
 {
-    // Largeur maximale d'un nom de session, en pixels de police : un nom long se coupe, l'état reste lisible.
-    private const double LargeurNomBulle = 110;
-
     private FrameworkElement Phrase(string texte, string? tag)
     {
         var t = TexteBulle(texte, Couleurs.Texte, lignes: 4);
         t.Tag = tag;
-        t.Margin = new Thickness(0, 2, 0, 2);
+        t.Margin = new Thickness(0, 1, 0, 1);
         return t;
     }
 
@@ -30,35 +27,31 @@ public sealed partial class FenetrePilou
         Titre = gras,
     };
 
-    // Une ligne : un signe (forme et couleur), un nom en gras (coupé s'il est long), puis le reste, coupé par « … ».
+    // Une ligne : un signe (forme et couleur), un nom en gras, puis l'état. Le nom prend la place que l'état lui laisse
+    // et se coupe par « … » ; l'état ne se coupe que si le nom, déjà réduit, ne suffit pas (LignePixel).
     private FrameworkElement LigneBulle(string signe, Brush couleurSigne, string nom, string texte, Brush couleurTexte,
         bool texteGras = false)
     {
-        var d = new DockPanel { LastChildFill = true, Margin = new Thickness(0, 1, 0, 1) };
+        var l = new LignePixel { Margin = new Thickness(0, 1, 0, 0) };
         if (signe != "")
         {
-            var s = TexteBulle(Statut.SigneBulle(signe), couleurSigne, gras: true);
-            s.Margin = new Thickness(0, 0, 5, 0); // une icône du guide fait 7 de large dans une case de 6
-            DockPanel.SetDock(s, Dock.Left);
-            d.Children.Add(s);
+            l.Signe = TexteBulle(Statut.SigneBulle(signe), couleurSigne, gras: true);
+            l.Signe.Margin = new Thickness(0, 0, 5, 0); // une icône du guide fait 7 de large dans une case de 6
         }
         if (nom != "")
         {
-            var n = TexteBulle(nom, Couleurs.Texte, gras: true);
-            n.MaxWidth = LargeurNomBulle;
-            n.Margin = new Thickness(0, 0, 5, 0);
-            DockPanel.SetDock(n, Dock.Left);
-            d.Children.Add(n);
+            l.Nom = TexteBulle(nom, Couleurs.Texte, gras: true);
+            l.Nom.Margin = new Thickness(0, 0, 5, 0);
         }
-        d.Children.Add(TexteBulle(texte, couleurTexte, texteGras));
-        return d;
+        l.Etat = TexteBulle(texte, couleurTexte, texteGras);
+        return l;
     }
 
     // Une ligne discrète (résumé, « au calme », visite, expédition) : pâle, coupée par « … ».
     private FrameworkElement Discret(string texte)
     {
         var t = TexteBulle(texte, Couleurs.Pale);
-        t.Margin = new Thickness(0, 1, 0, 1);
+        t.Margin = new Thickness(0, 1, 0, 0);
         return t;
     }
 
@@ -69,5 +62,61 @@ public sealed partial class FenetrePilou
         var signe = l.Ton switch { Ton.Attente => c.Orange, Ton.Travail => c.Bleu, _ => l.Nouveau ? c.Bleu : c.Pale };
         var texte = l.Ton == Ton.Attente ? c.Orange : l.Nouveau ? c.Bleu : c.Pale;
         return LigneBulle(l.Signe, signe, l.Libelle, l.Texte, texte, l.Ton == Ton.Attente || l.Nouveau);
+    }
+}
+
+// Une ligne de bulle : signe, nom, état, côte à côte. Quand tout ne tient pas, le nom rétrécit d'abord (jusqu'à
+// NomMin, coupé par « … »), puis l'état.
+public sealed class LignePixel : Panel
+{
+    public const double NomMin = 40;
+
+    private FrameworkElement? _signe, _nom, _etat;
+
+    public FrameworkElement? Signe { get => _signe; set => Poser(ref _signe, value); }
+    public FrameworkElement? Nom { get => _nom; set => Poser(ref _nom, value); }
+    public FrameworkElement? Etat { get => _etat; set => Poser(ref _etat, value); }
+
+    private void Poser(ref FrameworkElement? champ, FrameworkElement? valeur)
+    {
+        if (champ is not null) Children.Remove(champ);
+        champ = valeur;
+        if (valeur is not null) Children.Add(valeur);
+    }
+
+    private double _wSigne, _wNom, _wEtat;
+
+    protected override Size MeasureOverride(Size dispo)
+    {
+        var libre = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        foreach (UIElement e in Children) e.Measure(libre);
+        _wSigne = _signe?.DesiredSize.Width ?? 0;
+        _wNom = _nom?.DesiredSize.Width ?? 0;
+        _wEtat = _etat?.DesiredSize.Width ?? 0;
+        if (!double.IsInfinity(dispo.Width) && _wSigne + _wNom + _wEtat > dispo.Width)
+        {
+            double reste = Math.Max(0, dispo.Width - _wSigne);
+            _wNom = Math.Max(Math.Min(_wNom, NomMin), reste - _wEtat);
+            _wEtat = Math.Max(0, reste - _wNom);
+            _nom?.Measure(new Size(_wNom, double.PositiveInfinity));
+            _etat?.Measure(new Size(_wEtat, double.PositiveInfinity));
+            _wNom = _nom?.DesiredSize.Width ?? 0;
+            _wEtat = _etat?.DesiredSize.Width ?? 0;
+        }
+        double h = 0;
+        foreach (UIElement e in Children) h = Math.Max(h, e.DesiredSize.Height);
+        return new Size(_wSigne + _wNom + _wEtat, h);
+    }
+
+    protected override Size ArrangeOverride(Size taille)
+    {
+        double x = 0;
+        foreach (var (e, w) in new[] { (_signe, _wSigne), (_nom, _wNom), (_etat, _wEtat) })
+        {
+            if (e is null) continue;
+            e.Arrange(new Rect(x, 0, w, taille.Height));
+            x += w;
+        }
+        return taille;
     }
 }

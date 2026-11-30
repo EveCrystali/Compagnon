@@ -120,13 +120,13 @@ public sealed partial class FenetrePilou : Window
         Title = "Pilou";
 
         // Pointe en escalier : 1 bord, 2 fond (la rangée du haut efface le bord de la bulle). La bulle se mesure en
-        // pixels de sa police (Placement.EchelleBulle) : bord 2, marges 8 et 4, comme avant à 1,3 unité par pixel.
+        // pixels de sa police (Placement.EchelleBulle) : bord 2, marges 6 et 3, serrées.
         _queue = new Pixels(Pixels.Motif("1222221", "0122210", "0012100", "0001000"), new Brush?[] { null, Brushes.Transparent, Brushes.Transparent }, null, Placement.CelluleQueue);
         _bulle = new Border
         {
             BorderThickness = new Thickness(2),
             CornerRadius = new CornerRadius(0),
-            Padding = new Thickness(8, 4, 8, 5),
+            Padding = new Thickness(6, 3, 6, 4),
             MaxWidth = Placement.LargeurMaxBulle,
             Child = _lignes,
             Cursor = Cursors.Hand,
@@ -490,7 +490,7 @@ public sealed partial class FenetrePilou : Window
         if (BlocDiagnostics() is { } diag) _lignes.Children.Add(diag);
         foreach (var l in lignes) _lignes.Children.Add(Ligne(l));
         if (detail && autres > 0)
-            _lignes.Children.Add(Discret($"+ {autres} autre{(autres > 1 ? "s" : "")} session{(autres > 1 ? "s" : "")} au calme"));
+            _lignes.Children.Add(Discret($"+ {autres} autre{(autres > 1 ? "s" : "")} session{(autres > 1 ? "s" : "")}"));
         var texteResume = Statut.TexteResume(resume);
         if (!detail && _reglages.Bulle == ModeBulle.Compacte && nonLues.Count > 0 && texteResume != "")
             _lignes.Children.Add(Discret(texteResume));
