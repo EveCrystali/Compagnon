@@ -184,7 +184,9 @@ public sealed partial class FenetrePilou
     {
         var e = SoinsMaintenant();
         var m = Signe(Entree(PlanMenu.TitreSoin(EtatSoinsCourt(), dansLeMoment), PrendreSoin), PlanMenu.Soin.Signe);
-        m.ToolTip = Soins.Resume(e) + "\nUn clic : repas, toilette et câlin. Pour une caresse : un clic sur Pilou.";
+        // Le chiffre de la bouderie est ici, sur demande, et nulle part ailleurs (il ressemblait à un reproche chiffré).
+        m.ToolTip = Soins.Resume(e) + (Soins.Boudeur(e) ? "\nTant qu'il boude, ses gains d'XP et de pièces sont à ×0,6." : "")
+                    + "\nUn clic : repas, toilette et câlin. Pour une caresse : un clic sur Pilou.";
         return m;
     }
 

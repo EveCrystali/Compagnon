@@ -43,25 +43,8 @@ public class ModeTravailTests
     }
 
     [Fact]
-    public void BouderieSansChiffreNiReproche()
+    public void ChoixDuMenu()
     {
-        Assert.Equal("", ModeTravail.LigneHumeur(boude: true, amadoue: false, travail: true)); // travail : rien au survol
-        Assert.Equal("", ModeTravail.LigneHumeur(false, false, false));
-        foreach (var l in new[] { ModeTravail.LigneHumeur(true, false, false), ModeTravail.LigneHumeur(true, true, false) })
-        {
-            Assert.StartsWith("☁", l);
-            Assert.DoesNotContain("×", l);   // le chiffre reste dans « Prendre soin »
-            Assert.DoesNotContain("gains", l);
-            Assert.DoesNotContain("pardon", l); // jamais de culpabilité (LORE.md)
-            Assert.Equal(l.ToLowerInvariant(), l);
-        }
-    }
-
-    [Fact]
-    public void EncartDuBureau()
-    {
-        Assert.StartsWith(ModeTravail.Signe, ModeTravail.LigneNiveau(12, 489, 575));
-        Assert.Contains("niv 12 · 489/575 xp", ModeTravail.LigneNiveau(12, 489, 575)); // le compteur du bandeau
         Assert.Equal(new[] { "complet", "travail" }, PlanMenu.ChoixBureau.Select(c => c.Valeur));
         Assert.Equal(ModeTravail.Valeurs, PlanMenu.ChoixBureau.Select(c => c.Valeur));
     }

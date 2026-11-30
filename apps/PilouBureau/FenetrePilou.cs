@@ -190,7 +190,6 @@ public sealed partial class FenetrePilou : Window
         Remplir(menu);
         // Fenêtre qui ne s'active pas : sans aide, le menu ne se fermait pas au clic ailleurs (MenuRetro.cs).
         _ = new MenuDiscret(menu, this);
-        BrancherEncart(menu); // l'encart du survol ne reste jamais derrière le menu (EncartSurvol.cs)
         BrancherModeBureau(menu); // un clic de la personne : ce qui suit est une réponse (ModeBureau.cs)
         _scene.ContextMenu = menu;
         _bulle.ContextMenu = menu;
@@ -497,6 +496,9 @@ public sealed partial class FenetrePilou : Window
             _lignes.Children.Add(Discret(texteResume));
         if (_survol && toutes.Count == 0)
             _lignes.Children.Add(Discret(vivantes.Count == 0 ? "aucune session ouverte" : "rien en cours"));
+        // Au survol, l'activité en cours (« </> Code »), une ligne discrète : ce qui restait utile de l'ancien encart.
+        if (_survol && TenueAffichee is { Length: > 0 } tenue)
+            _lignes.Children.Add(Discret($"{Activites.Signe(tenue)} {Activites.Nom(tenue)}"));
         // En route pour sa campagne : une ligne discrète, sous les sessions (elles passent d'abord).
         if (!EnModeTravail) LignesCampagne();
 

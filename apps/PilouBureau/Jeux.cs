@@ -241,12 +241,8 @@ public sealed partial class FenetrePilou
         if (nom.StartsWith("fenetre:")) EssaiFenetre(nom[8..]);
         // --essai=menu[:jouer|apparence/accessoire…][:clair|sombre][:moment] : le vrai menu clic droit ouvert (MenuEssai.cs).
         if (nom == "menu" || nom.StartsWith("menu:")) EssaiMenu(nom[4..]);
-        // --essai=bureau[:aucun] : le mode travail (en mémoire), pour l'encart ; « aucun » : la variante sans bandeau.
-        if (nom == "bureau" || nom.StartsWith("bureau:"))
-        {
-            _reglages.ModeBureau = ModeTravail.Travail;
-            _encartSansBandeau = nom.EndsWith(":aucun", StringComparison.Ordinal);
-        }
+        // --essai=bureau : le mode travail (en mémoire).
+        if (nom == "bureau") _reglages.ModeBureau = ModeTravail.Travail;
         // --essai=bienvenue (avec un dossier de données neuf) : la première minute en accéléré, pour la filmer.
         if (nom == "bienvenue") _bienvenueVite = 5;
         // --essai=visite:depart|arrivee|jeu|retour : une visite chez un ami « Léo », sans réseau.
@@ -344,41 +340,9 @@ public sealed partial class FenetrePilou
             _totalLu = Maintenant;
         }
         VerifierNiveau();
-        var nom = _suivi.Courant?.Nom ?? "Pilou";
-        int n = Niveau, suivant = Profil.XpPourNiveau(n + 1);
-        var activite = TenueAffichee == "" ? "" : $" · {Activites.Signe(TenueAffichee)} {Activites.Nom(TenueAffichee)}";
-        // Info-bulle de Pilou : le bandeau mince (niveau, XP, po, prochaine rangée), puis son nom et son activité, et
-        // son humeur s'il boude ; au thème de Pilou, en police pixel (au plancher de lisibilité, docs/STYLE.md). Un
-        // seul compteur d'XP : celui du bandeau (l'XP totale disait la même chose autrement).
-        if (_infoBulle is null)
-        {
-            _infoBandeau = new BandeauMince();
-            _infoTexte = StylePixel.Texte("", Bandeau.Argent, StylePixel.Corps);
-            _infoTexte.Margin = new Thickness(2, 4, 2, 0);
-            _infoHumeur = StylePixel.Texte("", Bandeau.Argent, StylePixel.Corps);
-            _infoHumeur.Margin = new Thickness(2, 0, 2, 0);
-            _infoPile = new StackPanel();
-            _infoPile.Children.Add(_infoBandeau);
-            _infoPile.Children.Add(_infoTexte);
-            _infoPile.Children.Add(_infoHumeur);
-            _infoBulle = new ToolTip { Content = _infoPile, Padding = new Thickness(4), BorderThickness = new Thickness(2) };
-            _infoBulle.Opened += (_, _) => GarderEchelleEncart(); // EncartSurvol.cs
-            _scene.ToolTip = _infoBulle;
-        }
-        bool sombre = _sombre || BulleSombre;
-        _infoBulle.Background = sombre ? Bandeau.Nuit2 : EncartClair;
-        _infoBulle.BorderBrush = sombre ? Bandeau.Bord : EncartBordClair;
-        _infoTexte!.Couleur = _infoHumeur!.Couleur = sombre ? Bandeau.ArgentClair : Bandeau.Encre;
-        _infoBandeau!.Mettre(n, _xpTotal, Bourse().Solde, Recompenses.Titre(n), Bandeau.ProchainesRangees(n, _xpTotal));
-        // Le reste selon le mode « Pilou au bureau » (ModeBureau.cs) : complet, nom, activité et humeur ; travail, le travail.
-        RemplirEncart(_infoPile!, nom, n, _xpTotal, suivant, activite);
+        // Pas d'encart au survol (Antoine, 30 novembre 2026) : le niveau, l'XP et les pièces vivent dans le menu du clic
+        // droit ; au survol, la bulle montre ses sessions, et l'activité en cours en une ligne discrète (FenetrePilou.Bulle).
     }
-
-    private static readonly Brush EncartClair = Pinceau("#fbf3e4"), EncartBordClair = Pinceau("#2f7ed8");
-    private ToolTip? _infoBulle;
-    private BandeauMince? _infoBandeau;
-    private TextePixel? _infoTexte, _infoHumeur;
-    private StackPanel? _infoPile;
 
     private void VerifierNiveau()
     {

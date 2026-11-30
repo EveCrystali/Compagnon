@@ -36,8 +36,9 @@ Ce qu'Antoine a tranché, avec la raison. Avant de revenir sur l'une d'elles, lu
 - Thème sombre par défaut sur PC ; un réglage déjà enregistré garde son choix (Antoine, 28 novembre 2026).
 - Mode travail : « Pilou au bureau : complet / travail » (complet par défaut). En travail, les signaux de travail (IA,
   éditeurs, GitHub, mail, agenda) passent toujours et tout de suite ; ce qui vient de Pilou sans qu'on le demande ne
-  fait ni bulle ni son et attend dans « En ce moment » et le journal ; l'encart du survol ne montre que le travail ; la
-  bouderie compte toujours mais n'est plus dite au survol (Antoine, 30 novembre 2026).
+  fait ni bulle ni son et attend dans « En ce moment » et le journal. Plus d'encart au survol : niveau, XP et pièces
+  vivent dans le menu du clic droit, en bandeau mince ; la bouderie compte toujours, dite sans chiffre (Antoine,
+  30 novembre 2026).
 
 ## Progression et économie
 

@@ -70,7 +70,7 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 
 | Tu veux… | Où |
 |---|---|
-| qu'il ne montre que le travail | ◎ Il se montre ▸ Pilou au bureau : travail (⚒ dans l'encart du survol, mallette pleine dans la rangée de raccourcis) |
+| qu'il ne montre que le travail | la mallette de la rangée de raccourcis (« TRAVAIL : OUI »), ou ◎ Il se montre ▸ Pilou au bureau : travail |
 | qu'il parle moins | ◎ Il se montre ▸ Il me parle : peu, normalement, jamais |
 | une bulle plus petite | ◎ Il se montre ▸ Bulle : compacte, ou seulement quand on t'attend |
 | une bulle plus lisible | ◐ Apparence ▸ Taille de la bulle : grande ou très grande, quelle que soit la taille de Pilou |
@@ -82,11 +82,11 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 
 Il ne parle jamais pendant que tu tapes, et ce qui compte vraiment (une IA qui t'attend) passe toujours.
 
-**Pilou au bureau : travail.** Au survol, il ne montre plus que le travail : ses sessions d'IA et d'éditeur (laquelle
-attend, laquelle a fini), ton activité et son métier. Une IA qui attend, un éditeur, GitHub, ton mail et ton agenda
-passent toujours, tout de suite. Le reste (petits mots, soins, boutique, quêtes, paliers, retour d'aventure) ne fait ni
-bulle ni son : ça t'attend dans « En ce moment » du menu et dans le journal, sans rafale quand tu reviens en
-« complet ». Ce que tu lui demandes toi-même (un clic, une entrée du menu) répond toujours.
+**Pilou au bureau : travail.** Une IA qui attend, un éditeur, GitHub, ton mail et ton agenda passent toujours, tout de
+suite. Le reste (petits mots, soins, boutique, quêtes, paliers, retour d'aventure) ne fait ni bulle ni son : ça t'attend
+dans « En ce moment » du menu et dans le journal, sans rafale quand tu reviens en « complet ». Ce que tu lui demandes
+toi-même (un clic, une entrée du menu) répond toujours. Au survol, sa bulle montre tes sessions et ton activité, comme
+d'habitude ; son niveau, son XP et ses pièces sont en tête du menu.
 
 ## Téléphone, autres PC et amis
 

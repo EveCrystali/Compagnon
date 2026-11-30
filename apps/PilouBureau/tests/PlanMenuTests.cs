@@ -80,7 +80,10 @@ public class PlanMenuTests
         Assert.Equal("il a besoin d'un câlin", PlanMenu.EtatSoins(false, false, false, false, Soins.Moral));
         // La bouderie passe avant le manque : c'est elle qui réduit les gains.
         Assert.StartsWith("il boude", PlanMenu.EtatSoins(false, true, false, false, Soins.Faim));
-        Assert.StartsWith("il se laisse amadouer", PlanMenu.EtatSoins(false, true, true, false, null));
+        Assert.StartsWith("ça lui revient", PlanMenu.EtatSoins(false, true, true, false, null));
+        // Sans chiffre ni reproche (LORE.md) : le ×0,6 reste dans l'infobulle de « Prendre soin ».
+        Assert.DoesNotContain("×", PlanMenu.EtatSoins(false, true, false, false, null));
+        Assert.DoesNotContain("×", PlanMenu.EtatSoins(false, true, true, false, null));
         Assert.StartsWith("il rayonne", PlanMenu.EtatSoins(false, false, false, true, null));
         Assert.Equal("en vacances", PlanMenu.EtatSoins(true, true, false, false, Soins.Faim));
         // Chaque besoin connu a sa phrase.

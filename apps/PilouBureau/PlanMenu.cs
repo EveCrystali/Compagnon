@@ -136,8 +136,8 @@ public static class PlanMenu
     // L'état des soins dit en clair, à la suite de « Prendre soin » (« Prendre soin · il a faim »).
     public static string EtatSoins(bool vacances, bool boude, bool amadoue, bool rayonne, string? manque) =>
         vacances ? "en vacances"
-        : amadoue ? "il se laisse amadouer ☁ (gains ×0,6)"
-        : boude ? "il boude ☁ (gains ×0,6)"
+        : amadoue ? "ça lui revient ☁"
+        : boude ? "il boude un peu ☁"
         : manque is not null ? Manque(manque)
         : rayonne ? "il rayonne ✧ (gains ×1,2)"
         : "tout va bien";
