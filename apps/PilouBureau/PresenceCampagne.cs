@@ -143,23 +143,18 @@ public sealed partial class FenetrePilou
         if (!CampagneOccupe || _campEtat is not { } e) return;
         if (_reglages.Bulle == ModeBulle.Masquee && !_survol) return;
         var c = Couleurs;
-        var tb = new TextBlock
-        {
-            FontFamily = new FontFamily("Segoe UI"), FontSize = 11.5, Foreground = c.Pale, Margin = new Thickness(0, 2, 0, 1),
-            TextTrimming = TextTrimming.CharacterEllipsis, Tag = "aventure", Cursor = System.Windows.Input.Cursors.Hand,
-        };
-        tb.Inlines.Add(new Run("⚑ ") { Foreground = c.Orange, FontFamily = new FontFamily("Segoe UI Symbol") });
-        tb.Inlines.Add(new Run(Aventure.LigneBulle(e)[2..]));
-        _lignes.Children.Add(tb);
+        var ligne = LigneBulle("✉", c.Orange, "", Aventure.LigneBulle(e)[2..], c.Pale);
+        ligne.Tag = "aventure";
+        ligne.Cursor = System.Windows.Input.Cursors.Hand;
+        _lignes.Children.Add(ligne);
         // Au survol : le chapitre et le lieu.
         if (_survol)
         {
-            var d = Aventure.DetailBulle(e).Replace("\n", "  ·  ");
-            _lignes.Children.Add(new TextBlock
-            {
-                Text = "   " + d, FontFamily = new FontFamily("Segoe UI"), FontSize = 10.5, Foreground = c.Pale, Opacity = 0.85,
-                Margin = new Thickness(0, 0, 0, 1), TextTrimming = TextTrimming.CharacterEllipsis, Tag = "aventure",
-            });
+            var d = TexteBulle(Aventure.DetailBulle(e).Replace("\n", "  ·  "), c.Pale);
+            d.Margin = new Thickness(11, 0, 0, 1);
+            d.Opacity = 0.85;
+            d.Tag = "aventure";
+            _lignes.Children.Add(d);
         }
     });
 

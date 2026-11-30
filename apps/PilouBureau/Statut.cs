@@ -28,11 +28,27 @@ public static class Statut
     };
 
     // Libellé d'une session dans la bulle : les autres sources que Claude portent leur nom devant.
+    // Le nom d'une session dans la bulle : son libellé (le dernier morceau seulement si c'est un chemin : jamais de
+    // dossier à l'écran, règle 4), sinon « session » et le début de son identifiant.
     public static string Nom(EtatSession e)
     {
-        var nom = e.Libelle == "" ? $"session {e.Session}" : e.Libelle;
+        var libelle = e.Libelle.Trim().TrimEnd('/', '\\');
+        int i = libelle.LastIndexOfAny(new[] { '/', '\\' });
+        if (i >= 0) libelle = libelle[(i + 1)..];
+        var nom = libelle == "" ? $"session {(e.Session.Length > 8 ? e.Session[..8] : e.Session)}" : libelle;
         return e.Claude ? nom : $"{Etiquette(e.Source)} · {nom}";
     }
+
+    // Dans la bulle (BullePixel.cs), les signes d'état en forme de la police ou des icônes du guide (assets/signes.txt) : ◐ ◓ ◑ ◒ ✉ sont des icônes,
+    // ✓ ■ ✗ ? ! ▲ des lettres. Ceux qui n'ont ni l'un ni l'autre prennent la forme la plus proche.
+    public static string SigneBulle(string signe) => signe switch
+    {
+        "⚠" or "✕" => "✗",
+        "△" => "▲",
+        "⚑" => "✉",
+        "❗" => "!",
+        _ => signe,
+    };
 
     public static string Duree(double ms)
     {
