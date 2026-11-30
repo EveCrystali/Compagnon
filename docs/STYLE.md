@@ -166,8 +166,10 @@ passent en police « texte » plutôt qu'en « titre » (plus étroite) avant de
 couleur ne fait que l'accompagner. En thème clair, l'éteint `#767c84` ne fait que 3,8:1 sur la carte crème : un texte
 fermé y prend la couleur `pâle` (`#57606a`) et garde ses pointillés.
 
-À trancher : **la bulle du bureau est sous ce plancher** à 100 % (hauteur d'x de 5 px). Elle se lit parce que ses
-phrases sont courtes et isolées ; la passer à 2 px par pixel doublerait sa taille à l'écran.
+**La bulle du bureau** a sa propre taille, réglée à part de celle de Pilou (« Taille de la bulle » : normale, grande,
+très grande ; `Placement.CransBulle`). Son plus petit cran est le « corps » : 2 px par pixel de police à 100 %, hauteur
+d'x de 10 px, et son texte système (les sessions) grandit avec elle. Avant le 30 novembre 2026, elle suivait la taille
+de Pilou et passait sous le plancher (5 px de hauteur d'x à 100 %, moins avec un petit Pilou).
 
 ### Où la police système reste permise
 

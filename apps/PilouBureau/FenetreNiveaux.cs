@@ -172,12 +172,12 @@ public sealed partial class FenetrePilou
             var zone = _zone;
             void Poser()
             {
-                var (x, y) = Placement.PresDe(Left, Top, K, _aGauche, f.ActualWidth, f.ActualHeight, zone.Left, zone.Top, zone.Right, zone.Bottom);
+                var (x, y) = Placement.PresDe(GaucheRacine, Top + _decalage, K, _aGauche, f.ActualWidth, f.ActualHeight, zone.Left, zone.Top, zone.Right, zone.Bottom);
                 f.Left = x;
                 f.Top = y;
             }
             f.WindowStartupLocation = WindowStartupLocation.Manual;
-            (f.Left, f.Top) = Placement.PresDe(Left, Top, K, _aGauche, 320, 200, zone.Left, zone.Top, zone.Right, zone.Bottom);
+            (f.Left, f.Top) = Placement.PresDe(GaucheRacine, Top + _decalage, K, _aGauche, 320, 200, zone.Left, zone.Top, zone.Right, zone.Bottom);
             f.ContentRendered += (_, _) => Poser();
             f.Show();
             if (f.ActualWidth > 0) Poser();

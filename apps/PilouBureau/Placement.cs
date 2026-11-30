@@ -185,6 +185,70 @@ public static class Placement
         return Math.Max(60, Math.Min(LargeurBase - 8, place - 4));
     }
 
+    // ---- Taille de la bulle, réglée à part de celle de Pilou (Reglages.TailleBulle ; null : le cran par défaut)
+    //
+    // Unité de la bulle : un pixel de sa police. Tout y est compté dans cette unité (bord, marges, pointe, texte
+    // système des sessions), et un pixel de bulle tombe sur un nombre entier de pixels physiques. Avant, la bulle
+    // suivait l'échelle de Pilou : à petite taille ou en dessin fin, elle passait sous le plancher de lisibilité
+    // (docs/STYLE.md) ; elle n'en dépend plus.
+
+    // Crans : la taille voulue d'un pixel de police de la bulle, en unités d'écran. « Normale » est le « corps » du
+    // guide de style (2 : hauteur d'x de 10 px à 100 %, au-dessus du plancher de 7) : aucun cran ne descend dessous.
+    public static readonly (string Nom, double Taille)[] CransBulle = { ("Normale", 2.0), ("Grande", 3.0), ("Très grande", 4.0) };
+    public const double DefautBulle = 2.0;
+
+    // La bulle d'avant écrivait un pixel de police sur 1,3 unité : ses mesures (bord 3, marges 10, texte 12,5, largeur
+    // 372) se ramènent en pixels de police par ce rapport, pour garder ses proportions.
+    public const double UniteAvant = 1.3;
+    public static double LargeurMaxBulle => (LargeurBase - 8) / UniteAvant;
+
+    // Épaisseur (ou arrondi) d'avant, en unités, ramenée en pixels de bulle entiers (au moins 1).
+    public static int EnPixelsBulle(double avant) => Math.Max(1, (int)Math.Round(avant / UniteAvant, MidpointRounding.AwayFromZero));
+
+    // Descente de la bulle sous sa rangée, jusqu'au-dessus de l'antenne (la scène garde une marge vide en haut).
+    public const double DescenteBulle = MargeY + 6 * PA;
+
+    // Pixels physiques par pixel de bulle pour un cran : l'entier le plus proche de la taille voulue, et toujours un
+    // de plus que le cran d'avant (les crans restent distincts à toutes les échelles).
+    public static int PixelsBulle(double taille, double dpi)
+    {
+        if (!(dpi > 0)) dpi = 1;
+        int n = 0;
+        foreach (var (_, t) in CransBulle)
+        {
+            n = Math.Max(n + 1, (int)Math.Round(t * dpi, MidpointRounding.AwayFromZero));
+            if (t >= taille - 1e-9) break;
+        }
+        return n;
+    }
+
+    // Échelle de la bulle (pixels de bulle → unités d'écran).
+    public static double EchelleBulle(double? tailleBulle, double dpi)
+    {
+        if (!(dpi > 0)) dpi = 1;
+        return PixelsBulle(tailleBulle ?? DefautBulle, dpi) / dpi;
+    }
+
+    // s : échelle de la bulle rapportée à celle de Pilou (EchelleBulle / K). Place ajoutée à la fenêtre (en unités
+    // avant K) pour que la bulle garde la hauteur et la largeur d'avant, en pixels de police : au-dessus, et du côté
+    // de la place (à droite de Pilou s'il est à gauche de son écran, à gauche sinon). Pilou ne bouge pas.
+    public static double SurplusBulle(double s) => Math.Max(0, Math.Ceiling((HauteurBulle + DescenteBulle) * (s / UniteAvant - 1)));
+
+    public static double ElargiBulle(double s) => Math.Max(0, Math.Ceiling(LargeurBase * (s / UniteAvant - 1)));
+
+    // Largeur maximale de la bulle, en pixels de bulle, d'après la place sur l'écran (en unités d'écran) depuis le bord
+    // de la fenêtre côté Pilou : comme avant, 4 d'air et 60 au moins.
+    public static double LargeurBulleEcran(double place, double echelleBulle) =>
+        Math.Max(60 / UniteAvant, Math.Min(LargeurMaxBulle, (place - 4) / echelleBulle));
+
+    // Pointe : 7 cellules de 2 pixels de bulle (9 avec son contour). Sa marge depuis le bord de la bulle côté Pilou la
+    // pose sur l'antenne à toutes les échelles, comme avant (centre à LargeurScene / 2 + 1,5 du bord de la fenêtre).
+    public const double CelluleQueue = 2;
+    public const double LargeurQueue = 9 * CelluleQueue;
+    public const double CentreQueue = LargeurScene / 2 + 1.5;
+
+    public static double MargeQueue(double s) => Math.Round(CentreQueue / s - LargeurQueue / 2);
+
     // Un segment [x, x + largeur] ramené dans [min, max] (collé à min s'il est plus large).
     public static double Borner(double x, double largeur, double min, double max) =>
         Math.Max(min, Math.Min(x, max - largeur));

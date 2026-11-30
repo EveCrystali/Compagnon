@@ -308,6 +308,7 @@ public sealed partial class FenetrePilou
         fin.ToolTip = "Pilou dessiné deux fois plus fin, en pixels nets à toutes les mises à l'échelle. Décoché : le dessin d'origine.\n"
                       + MesuresDessin();
         m.Items.Add(fin);
+        ChoixAPlat(m, "Taille de la bulle", Placement.CransBulle, _reglages.TailleBulle ?? Placement.DefautBulle, v => { _reglages.TailleBulle = v; AppliquerTaille(); Bulle(_vivantes, Epoque); });
         return m;
     }
 

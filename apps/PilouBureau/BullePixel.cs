@@ -9,7 +9,10 @@ public sealed partial class FenetrePilou
     private FrameworkElement Phrase(string texte, string? tag) => new TextePixel(texte, Couleurs.Texte)
     {
         Tag = tag,
+        // Un pixel de police = un pixel de bulle (Placement.EchelleBulle) : un nombre entier de pixels physiques.
+        Taille = 1,
+        PhysiqueParUnite = () => _kBulle * Finesse.Dpi,
         MaxLignes = 4,
-        Margin = new Thickness(0, 2, 0, 3),
+        Margin = new Thickness(0, 2, 0, 2),
     };
 }

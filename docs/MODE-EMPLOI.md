@@ -59,7 +59,8 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 - **La boutique** : clic sur le bandeau en haut du menu. Rien de payant : les **pièces d'or** se gagnent en vivant
   (quêtes, niveaux, jeux). Le niveau ouvre les rangées.
 - **◐ Apparence ▸** : accessoire, couleur, ce qu'il porte (un clic retire l'objet), forme affichée (un stade déjà
-  atteint), taille (petit, normal, grand), dessin fin.
+  atteint), taille (petit, normal, grand), **taille de la bulle** (normale, grande, très grande : le texte, le cadre
+  et la pointe grandissent ensemble, quelle que soit la taille de Pilou, et la bulle reste accrochée à lui), dessin fin.
 - **★ Progrès ▸** : niveau et titres, évolution, quêtes du jour, métiers, succès, complicité. Rien ne baisse jamais.
 
 ## Le faire taire ou le cacher
@@ -68,6 +69,7 @@ arrête d'écrire : **⚙ Réglages ▸ Tenir son journal**.
 |---|---|
 | qu'il parle moins | ◎ Il se montre ▸ Il me parle : peu, normalement, jamais |
 | une bulle plus petite | ◎ Il se montre ▸ Bulle : compacte, ou seulement quand on t'attend |
+| une bulle plus lisible | ◐ Apparence ▸ Taille de la bulle : grande ou très grande, quelle que soit la taille de Pilou |
 | moins de mouvement | ◎ Il se montre ▸ Il bouge (promenade, regard, petits jeux, petits gestes) |
 | moins de bruit | ◎ Il se montre ▸ Sons : aucun, discrets, normaux ; Musique (celle de l'Aventure) : aucune, discrète, normale |
 | qu'il disparaisse en plein écran, en présentation, en visio | ◌ Il se cache ▸ (cochés par défaut) |
