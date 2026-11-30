@@ -341,25 +341,39 @@ public sealed partial class FenetrePilou
         var nom = _suivi.Courant?.Nom ?? "Pilou";
         int n = Niveau, suivant = Profil.XpPourNiveau(n + 1);
         var activite = TenueAffichee == "" ? "" : $" · {Activites.Signe(TenueAffichee)} {Activites.Nom(TenueAffichee)}";
-        // Info-bulle de Pilou : le bandeau (niveau, XP, po, prochaine rangée), puis son nom et son activité.
+        // Info-bulle de Pilou : le bandeau mince (niveau, XP, po, prochaine rangée), puis son nom et son activité, et
+        // son humeur s'il boude ; au thème de Pilou, en police pixel (au plancher de lisibilité, docs/STYLE.md). Un
+        // seul compteur d'XP : celui du bandeau (l'XP totale disait la même chose autrement).
         if (_infoBulle is null)
         {
-            _infoBandeau = new Bandeau(compact: true);
-            _infoTexte = new TextBlock { Margin = new Thickness(2, 4, 2, 0), FontSize = 11.5 };
+            _infoBandeau = new BandeauMince();
+            _infoTexte = StylePixel.Texte("", Bandeau.Argent, StylePixel.Corps);
+            _infoTexte.Margin = new Thickness(2, 4, 2, 0);
+            _infoHumeur = StylePixel.Texte("", Bandeau.Argent, StylePixel.Corps);
+            _infoHumeur.Margin = new Thickness(2, 0, 2, 0);
             var pile = new StackPanel();
             pile.Children.Add(_infoBandeau);
             pile.Children.Add(_infoTexte);
-            _infoBulle = new ToolTip { Content = pile, Padding = new Thickness(4) };
+            pile.Children.Add(_infoHumeur);
+            _infoBulle = new ToolTip { Content = pile, Padding = new Thickness(4), BorderThickness = new Thickness(2) };
             _infoBulle.Opened += (_, _) => GarderEchelleEncart(); // EncartSurvol.cs
             _scene.ToolTip = _infoBulle;
         }
+        bool sombre = _sombre || BulleSombre;
+        _infoBulle.Background = sombre ? Bandeau.Nuit2 : EncartClair;
+        _infoBulle.BorderBrush = sombre ? Bandeau.Bord : EncartBordClair;
+        _infoTexte!.Couleur = _infoHumeur!.Couleur = sombre ? Bandeau.ArgentClair : Bandeau.Encre;
         _infoBandeau!.Mettre(n, _xpTotal, Bourse().Solde, Recompenses.Titre(n), Bandeau.ProchainesRangees(n, _xpTotal));
-        _infoTexte!.Text = $"{nom} · {_xpTotal}/{suivant} xp{activite}{HumeurSoins()}";
+        _infoTexte.Texte = $"{nom}{activite}";
+        var humeur = HumeurSoins().Trim();
+        _infoHumeur.Texte = humeur;
+        _infoHumeur.Visibility = humeur == "" ? Visibility.Collapsed : Visibility.Visible;
     }
 
+    private static readonly Brush EncartClair = Pinceau("#fbf3e4"), EncartBordClair = Pinceau("#2f7ed8");
     private ToolTip? _infoBulle;
-    private Bandeau? _infoBandeau;
-    private TextBlock? _infoTexte;
+    private BandeauMince? _infoBandeau;
+    private TextePixel? _infoTexte, _infoHumeur;
 
     private void VerifierNiveau()
     {

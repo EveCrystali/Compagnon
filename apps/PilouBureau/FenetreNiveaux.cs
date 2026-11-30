@@ -154,7 +154,7 @@ public sealed partial class FenetrePilou
     private MenuItem BandeauMenu()
     {
         int n = Niveau;
-        var b = new Bandeau(compact: true);
+        var b = new BandeauMince(); // à la proportion du menu (BandeauMince.cs)
         b.Mettre(n, _xpTotal, Bourse().Solde, TitreAffiche(n), Bandeau.ProchainesRangees(n, _xpTotal));
         var m = new MenuItem { Header = b, ToolTip = "Ouvrir la boutique" };
         m.Click += (_, _) => OuvrirBoutique();
