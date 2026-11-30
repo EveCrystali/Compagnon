@@ -350,6 +350,7 @@ public sealed partial class FenetrePilou
             pile.Children.Add(_infoBandeau);
             pile.Children.Add(_infoTexte);
             _infoBulle = new ToolTip { Content = pile, Padding = new Thickness(4) };
+            _infoBulle.Opened += (_, _) => GarderEchelleEncart(); // EncartSurvol.cs
             _scene.ToolTip = _infoBulle;
         }
         _infoBandeau!.Mettre(n, _xpTotal, Bourse().Solde, Recompenses.Titre(n), Bandeau.ProchainesRangees(n, _xpTotal));

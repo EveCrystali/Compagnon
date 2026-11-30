@@ -190,6 +190,7 @@ public sealed partial class FenetrePilou : Window
         Remplir(menu);
         // Fenêtre qui ne s'active pas : sans aide, le menu ne se fermait pas au clic ailleurs (MenuRetro.cs).
         _ = new MenuDiscret(menu, this);
+        BrancherEncart(menu); // l'encart du survol ne reste jamais derrière le menu (EncartSurvol.cs)
         _scene.ContextMenu = menu;
         _bulle.ContextMenu = menu;
 
