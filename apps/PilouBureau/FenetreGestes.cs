@@ -183,39 +183,36 @@ public sealed partial class FenetrePilou
     {
         if (_notifs.Courante(Maintenant) is not { } n) return null;
         var c = Couleurs;
-        var pile = new StackPanel { Margin = new Thickness(0, 1, 0, 3) };
-        var entete = new StackPanel { Orientation = Orientation.Horizontal };
+        var pile = new StackPanel { Margin = new Thickness(0, 1, 0, 2) };
+        var entete = new DockPanel { LastChildFill = true };
         // Initiale de l'appli dans un carré (forme + lettre : lisible sans couleur), pas de logo.
-        entete.Children.Add(new Border
+        var carre = new Border
         {
-            Width = 16, Height = 16, Background = c.Bleu, Margin = new Thickness(0, 0, 6, 0),
-            Child = new TextBlock
+            Width = 11, Height = 11, Background = c.Bleu, Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Top,
+            Child = new TextePixel(n.Initiale, Brushes.White)
             {
-                Text = n.Initiale, Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 11,
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                Taille = 1, PhysiqueParUnite = () => _kBulle * Finesse.Dpi, MaxLignes = 1, Titre = true, Centre = true,
+                Margin = new Thickness(0, -1, 0, 0),
             },
-        });
-        entete.Children.Add(new TextBlock
-        {
-            Text = n.Masquee ? "✉ " + FiltreNotifs.Resume(n) : "✉ " + n.App,
-            FontFamily = new FontFamily("Segoe UI"), FontSize = 12.5, FontWeight = FontWeights.SemiBold,
-            Foreground = c.Orange, TextTrimming = TextTrimming.CharacterEllipsis, MaxWidth = LargeurBase - 60,
-        });
+        };
+        DockPanel.SetDock(carre, Dock.Left);
+        entete.Children.Add(carre);
+        entete.Children.Add(TexteBulle(n.Masquee ? "✉ " + FiltreNotifs.Resume(n) : "✉ " + n.App, c.Orange, gras: true));
         pile.Children.Add(entete);
         if (!n.Masquee)
         {
             if (n.Titre != "")
-                pile.Children.Add(new TextBlock
-                {
-                    Text = n.Titre, FontFamily = new FontFamily("Segoe UI"), FontSize = 12.5, FontWeight = FontWeights.SemiBold,
-                    Foreground = c.Texte, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(22, 0, 0, 0),
-                });
+            {
+                var titre = TexteBulle(n.Titre, c.Texte, gras: true);
+                titre.Margin = new Thickness(16, 0, 0, 0);
+                pile.Children.Add(titre);
+            }
             if (n.Texte != "")
-                pile.Children.Add(new TextBlock
-                {
-                    Text = n.Texte, FontFamily = new FontFamily("Segoe UI"), FontSize = 11.5, Foreground = c.Pale,
-                    TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(22, 0, 0, 0),
-                });
+            {
+                var texte = TexteBulle(n.Texte, c.Pale);
+                texte.Margin = new Thickness(16, 0, 0, 0);
+                pile.Children.Add(texte);
+            }
         }
         return pile;
     }

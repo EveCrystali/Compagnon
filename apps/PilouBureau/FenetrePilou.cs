@@ -573,42 +573,6 @@ public sealed partial class FenetrePilou : Window
         Une("midi", n.Hour == 12 && n.Minute < 20, "bon appétit !");
     }
 
-    private TextBlock Discret(string texte) => new()
-    {
-        Text = texte,
-        FontFamily = new FontFamily("Segoe UI"),
-        FontSize = 11.5 / Placement.UniteAvant, // en pixels de bulle (Placement.EchelleBulle)
-        Foreground = Couleurs.Pale,
-        TextTrimming = TextTrimming.CharacterEllipsis,
-        Margin = new Thickness(0, 1, 0, 1),
-    };
-
-    private TextBlock Ligne(LigneStatut l)
-    {
-        var c = Couleurs;
-        var signe = l.Ton switch { Ton.Attente => c.Orange, Ton.Travail => c.Bleu, _ => l.Nouveau ? c.Bleu : c.Pale };
-        var tb = new TextBlock
-        {
-            FontFamily = new FontFamily("Segoe UI"),
-            FontSize = 12.5 / Placement.UniteAvant,
-            Foreground = c.Texte,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            Margin = new Thickness(0, 1, 0, 1),
-        };
-        tb.Inlines.Add(new Run(l.Signe) { Foreground = signe, FontWeight = FontWeights.Bold, FontFamily = new FontFamily("Segoe UI Symbol") });
-        tb.Inlines.Add(new Run(" "));
-        if (l.Libelle != "")
-        {
-            tb.Inlines.Add(new Run(l.Libelle) { FontWeight = FontWeights.SemiBold });
-            tb.Inlines.Add(new Run("  "));
-        }
-        tb.Inlines.Add(new Run(l.Texte)
-        {
-            Foreground = l.Ton == Ton.Attente ? c.Orange : l.Nouveau ? c.Bleu : c.Pale,
-            FontWeight = l.Ton == Ton.Attente || l.Nouveau ? FontWeights.SemiBold : FontWeights.Normal,
-        });
-        return tb;
-    }
 
     // ---- Placement
 
