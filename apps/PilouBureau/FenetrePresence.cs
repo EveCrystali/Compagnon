@@ -223,9 +223,9 @@ public sealed partial class FenetrePilou
     // Les moments où un petit mot peut partir : personne ne tape, rien n'est caché, aucune IA n'attend, pas de jeu,
     // de visite, d'expédition ni de campagne en cours, pas d'autre phrase à l'écran, et la retenue commune le permet.
     private bool CalmePourParler =>
-        !_demo && !EnSaisie && !_discret && !_attend && !CampagneOccupe && !_visites.Occupe && !EnExpedition && _jeuEnCours == Jeu.Aucun
+        !_demo && !Retenu && !_discret && !_attend && !CampagneOccupe && !_visites.Occupe && !EnExpedition && _jeuEnCours == Jeu.Aucun
         && !_attrape && !GesteEnCours && IsVisible && Maintenant >= _cacheJusque && Maintenant >= _messageJusque && !_dortBureau
-        && Dosage.Libre(Maintenant, EnSaisie);
+        && Dosage.Libre(Maintenant, Retenu);
 
     // Un mot est-il en attente (Pilou va dire bonjour) ? Le réveil ne dit alors pas « bien dormi ».
     private bool MotEnAttente => !PresenceCoupee && _presence is { Cadence.Attente: "premier" or "retour" };
@@ -326,7 +326,7 @@ public sealed partial class FenetrePilou
     // Tard le soir, quand tu travailles encore, il s'assoupit (à partir d'Ami ; réglage « Petits gestes »).
     private Expr NuitTardive(Expr expr, double t)
     {
-        if (PresenceCoupee || _presence is not { Gestes: true } e || expr != Expr.Repos || !AuTravail || EnSaisie) return expr;
+        if (PresenceCoupee || _presence is not { Gestes: true } e || expr != Expr.Repos || !AuTravail || Retenu) return expr;
         int h = DateTime.Now.Hour;
         if (h is >= 1 and < 23) return expr;
         if (_presTotauxLus < 0 || t - _presTotauxLus > 60_000)

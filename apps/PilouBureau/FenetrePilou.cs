@@ -106,7 +106,7 @@ public sealed partial class FenetrePilou : Window
         _demo = demo;
         _essai = essai;
         _reglages = Reglages.Lire(dossier);
-        Sons.Brancher(() => _reglages.Sons, () => Maintenant < _cacheJusque || _discret, () => EnSaisie, () => _reglages.Musique,
+        Sons.Brancher(() => _reglages.Sons, () => Maintenant < _cacheJusque || _discret, () => Retenu, () => _reglages.Musique,
             () => _discret && _raisonDiscret != "plein-ecran"); // docs/SONS.md
         if (demo) Tournage.Regler(_reglages); // tournage : réglages fictifs, en mémoire (FenetreVisite.cs)
         CalculerEchelle();
@@ -190,7 +190,7 @@ public sealed partial class FenetrePilou : Window
         Remplir(menu);
         // Fenêtre qui ne s'active pas : sans aide, le menu ne se fermait pas au clic ailleurs (MenuRetro.cs).
         _ = new MenuDiscret(menu, this);
-        BrancherEncart(menu); // l'encart du survol ne reste jamais derrière le menu (EncartSurvol.cs)
+        BrancherModeBureau(menu); // un clic de la personne : ce qui suit est une réponse (ModeBureau.cs)
         _scene.ContextMenu = menu;
         _bulle.ContextMenu = menu;
 
@@ -501,13 +501,16 @@ public sealed partial class FenetrePilou : Window
             _lignes.Children.Add(Discret(texteResume));
         if (_survol && toutes.Count == 0)
             _lignes.Children.Add(Discret(vivantes.Count == 0 ? "aucune session ouverte" : "rien en cours"));
+        // Au survol, l'activité en cours (« </> Code »), une ligne discrète : ce qui restait utile de l'ancien encart.
+        if (_survol && TenueAffichee is { Length: > 0 } tenue)
+            _lignes.Children.Add(Discret($"{Activites.Signe(tenue)} {Activites.Nom(tenue)}"));
         // En route pour sa campagne : une ligne discrète, sous les sessions (elles passent d'abord).
-        LignesCampagne();
+        if (!EnModeTravail) LignesCampagne();
 
         // Parti chez un ami : une ligne dit où il est et quand il revient ; les sessions restent au-dessous.
-        if (LigneVisite() is { Length: > 0 } visite) _lignes.Children.Insert(Maintenant < _messageJusque ? 1 : 0, Discret(visite));
+        if (!EnModeTravail && LigneVisite() is { Length: > 0 } visite) _lignes.Children.Insert(Maintenant < _messageJusque ? 1 : 0, Discret(visite));
         // En expédition : pareil, une ligne (où, retour vers…), les sessions restent au-dessous.
-        if (LigneExpedition() is { Length: > 0 } exp) _lignes.Children.Insert(Maintenant < _messageJusque ? 1 : 0, Discret(exp));
+        if (!EnModeTravail && LigneExpedition() is { Length: > 0 } exp) _lignes.Children.Insert(Maintenant < _messageJusque ? 1 : 0, Discret(exp));
         // Notification Windows (désactivé par défaut) : tout en haut, quelques secondes.
         if (BlocNotif() is { } notif) _lignes.Children.Insert(0, notif);
         bool visible = _lignes.Children.Count > 0;
@@ -516,8 +519,9 @@ public sealed partial class FenetrePilou : Window
     }
 
     // Pilou parle : une phrase en italique en tête de bulle, quelques secondes.
-    private void Dire(string texte, double ms = 3500)
+    private void Dire(string texte, double ms = 3500, Origine origine = Origine.Pilou)
     {
+        if (!ModeTravail.Montrer(origine, EnModeTravail, GesteRecent)) return; // mode travail (ModeBureau.cs)
         _message = texte;
         _messageTag = "";
         _messageJusque = Maintenant + ms;
@@ -542,7 +546,7 @@ public sealed partial class FenetrePilou : Window
         var t = new DispatcherTimer(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromSeconds(1) };
         t.Tick += (_, _) =>
         {
-            bool libre = !EnSaisie && !_discret && Maintenant >= _cacheJusque && !CampagneOccupe && _jeuEnCours == Jeu.Aucun;
+            bool libre = !Retenu && !_discret && Maintenant >= _cacheJusque && !CampagneOccupe && _jeuEnCours == Jeu.Aucun;
             switch (PremiereMinute.Decider(prochaine, (Maintenant - depuis) * _bienvenueVite, libre))
             {
                 case PremiereMinute.Decision.Dire:
@@ -569,7 +573,7 @@ public sealed partial class FenetrePilou : Window
         string jour = n.ToString("yyyyMMdd");
         void Une(string cle, bool quand, string texte)
         {
-            if (_demo || CampagneOccupe || !quand || _dit.Contains($"{cle}-{jour}") || !Dosage.Libre(Maintenant, EnSaisie)) return;
+            if (_demo || CampagneOccupe || !quand || _dit.Contains($"{cle}-{jour}") || !Dosage.Libre(Maintenant, Retenu)) return;
             if (!PresenceCoupee && _presence is { Parle: "jamais" }) return;
             _dit.Add($"{cle}-{jour}");
             Dosage.Noter(Maintenant);
@@ -1003,7 +1007,7 @@ public sealed partial class FenetrePilou : Window
         // Souris secouée près de lui : la tête lui tourne, mais pas à chaque fois (souvent, c'est juste du travail).
         if (pres && chemin > 1700 && t > _etourdiJusque + 3000 && _geste != Geste.SauteSouris && !_attrape && !CampagneOccupe)
         {
-            if (Dosage.Tenter(t, EnSaisie))
+            if (Dosage.Tenter(t, Retenu))
             {
                 _etourdiJusque = t + 2800;
                 Dire("ouh, la tête me tourne…", 2800);

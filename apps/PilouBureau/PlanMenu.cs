@@ -83,6 +83,47 @@ public static class PlanMenu
 
     // « Il se montre ▸ Musique », juste sous Sons : les niveaux de Musique.Niveaux, dits au féminin (« la musique »).
     public const string TitreMusique = "Musique";
+
+    // La rangée de raccourcis, juste sous le bandeau : un raccourci, pas un déménagement (les entrées restent dans
+    // « Jouer ▸ » et « Il se montre ▸ »). Icônes du guide de style (outils/sprites/icones.py), libellé court dessous en
+    // capitales « petit ». La bascule « Travail » dit son état par la forme (mallette pleine / creuse) et par le libellé.
+    public enum Raccourci { Pecher, Cuisiner, Hasard, Travail }
+
+    public static readonly IReadOnlyList<Raccourci> Raccourcis = new[] { Raccourci.Pecher, Raccourci.Cuisiner, Raccourci.Hasard, Raccourci.Travail };
+
+    public static string Icone(Raccourci r, bool travail = false) => r switch
+    {
+        Raccourci.Pecher => "ui-peche",
+        Raccourci.Cuisiner => "ui-cuisine",
+        Raccourci.Hasard => "ui-hasard",
+        _ => travail ? "ui-travail" : "ui-travail-creux",
+    };
+
+    // Libellé sous l'icône : ouvert, ou le niveau qui l'ouvrira (« NIV 2 »), comme dans « Jouer ».
+    public static string Libelle(Raccourci r, bool travail = false, int niveauRequis = 0) =>
+        niveauRequis > 0 ? $"NIV {niveauRequis}" : r switch
+        {
+            Raccourci.Pecher => "PÊCHER",
+            Raccourci.Cuisiner => "CUISINER",
+            Raccourci.Hasard => "AU HASARD",
+            _ => travail ? "TRAVAIL : OUI" : "TRAVAIL : NON",
+        };
+
+    public static string Infobulle(Raccourci r, bool travail = false) => r switch
+    {
+        Raccourci.Pecher => "Pêcher tout de suite",
+        Raccourci.Cuisiner => "Cuisiner avec ce que tu as pêché",
+        Raccourci.Hasard => "Un petit jeu au hasard",
+        _ => travail ? "Pilou au bureau : travail. Un clic : retour à sa petite vie"
+                     : "Pilou au bureau : complet. Un clic : seulement le travail (le reste attend)",
+    };
+
+    // « Il se montre ▸ Pilou au bureau », tout en haut (ModeTravail.cs).
+    public const string TitreBureau = "Pilou au bureau";
+    public static readonly IReadOnlyList<(string Nom, string Valeur)> ChoixBureau = new[]
+    {
+        ("Complet : toute sa petite vie", "complet"), ("Travail : seulement le travail", "travail"),
+    };
     public static readonly IReadOnlyList<(string Nom, string Valeur)> ChoixMusique = new[]
     {
         ("Aucune", "aucune"), ("Discrète", "discrete"), ("Normale", "normale"),
@@ -95,8 +136,8 @@ public static class PlanMenu
     // L'état des soins dit en clair, à la suite de « Prendre soin » (« Prendre soin · il a faim »).
     public static string EtatSoins(bool vacances, bool boude, bool amadoue, bool rayonne, string? manque) =>
         vacances ? "en vacances"
-        : amadoue ? "il se laisse amadouer ☁ (gains ×0,6)"
-        : boude ? "il boude ☁ (gains ×0,6)"
+        : amadoue ? "ça lui revient ☁"
+        : boude ? "il boude un peu ☁"
         : manque is not null ? Manque(manque)
         : rayonne ? "il rayonne ✧ (gains ×1,2)"
         : "tout va bien";

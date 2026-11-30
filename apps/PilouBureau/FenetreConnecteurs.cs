@@ -125,7 +125,9 @@ public sealed partial class FenetrePilou
                 break;
             case "message":
             case "notification":
-                Dire($"{(e.Gravite >= 2 ? "❗" : "✉")} {e.Titre}{(e.Texte == "" ? "" : " — " + e.Texte)}", e.Gravite >= 1 ? 6000 : 4000);
+                if (!ModeTravail.Montrer(ModeTravail.DeSource(e.Source), EnModeTravail, GesteRecent)) break;
+                Dire($"{(e.Gravite >= 2 ? "❗" : "✉")} {e.Titre}{(e.Texte == "" ? "" : " — " + e.Texte)}", e.Gravite >= 1 ? 6000 : 4000,
+                    ModeTravail.DeSource(e.Source));
                 _tSaut = Maintenant;
                 if (e.Gravite >= 2) _alerteJusque = Maintenant + 5000;
                 break;

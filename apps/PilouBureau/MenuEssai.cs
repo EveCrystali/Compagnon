@@ -35,6 +35,9 @@ public sealed partial class FenetrePilou
             }
             else if (p == "moment") moment = true;
             else if (p == "joueur") joueur = true;
+            else if (p == "bureau") _reglages.ModeBureau = ModeTravail.Travail; // en mémoire : l'encart du mode travail
+            else if (p == "code") PreterTenue("code", 120_000); // activité fictive (pas celle du vrai PC)
+            else if (p == "boude") EssaiSoins("amadoue"); // la bouderie au survol (en mémoire)
             else chemin = p;
         }
         if (moment)
