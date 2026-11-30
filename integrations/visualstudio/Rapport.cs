@@ -37,6 +37,11 @@ namespace PilouVisualStudio
         public string Message { get; private set; } = "";
         public bool Ferme { get; private set; }
 
+        // Les trois premières erreurs : ligne (à partir de 1) et message (vide sans la case « Premier message d'erreur »).
+        public IReadOnlyList<KeyValuePair<int, string>> Premieres { get; private set; } = new KeyValuePair<int, string>[0];
+
+        public const int MaxPremieres = 3;
+
         public static Rapport Fermeture() => new Rapport { Ferme = true };
 
         // Lignes de la Liste d'erreurs qui portent sur le document actif (chemin complet, casse ignorée).
@@ -51,6 +56,9 @@ namespace PilouVisualStudio
                 Erreurs = erreurs.Count,
                 Avertissements = miennes.Count(l => l.Gravite == Gravite.Avertissement),
                 Message = avecMessage && erreurs.Count > 0 ? Nettoyer(erreurs[0].Texte, 160) : "",
+                // La Liste d'erreurs compte ses lignes à partir de 0.
+                Premieres = erreurs.Take(MaxPremieres)
+                    .Select(e => new KeyValuePair<int, string>(e.Ligne + 1, avecMessage ? Nettoyer(e.Texte, 160) : "")).ToList(),
             };
         }
 
@@ -89,7 +97,7 @@ namespace PilouVisualStudio
 
         public bool Meme(Rapport autre) =>
             autre != null && autre.Fichier == Fichier && autre.Erreurs == Erreurs && autre.Avertissements == Avertissements
-            && autre.Message == Message && autre.Ferme == Ferme;
+            && autre.Message == Message && autre.Ferme == Ferme && autre.Premieres.SequenceEqual(Premieres);
 
         public string Json()
         {
@@ -99,6 +107,18 @@ namespace PilouVisualStudio
                 .Append(",\"erreurs\":").Append(Erreurs)
                 .Append(",\"avertissements\":").Append(Avertissements);
             if (Message != "") b.Append(",\"message\":").Append(Chaine(Message));
+            if (Premieres.Count > 0)
+            {
+                b.Append(",\"premieres\":[");
+                for (int i = 0; i < Premieres.Count; i++)
+                {
+                    if (i > 0) b.Append(',');
+                    b.Append("{\"ligne\":").Append(Premieres[i].Key);
+                    if (Premieres[i].Value != "") b.Append(",\"message\":").Append(Chaine(Premieres[i].Value));
+                    b.Append('}');
+                }
+                b.Append(']');
+            }
             return b.Append('}').ToString();
         }
 

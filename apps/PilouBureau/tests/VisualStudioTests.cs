@@ -49,6 +49,18 @@ public class VisualStudioTests
     }
 
     [Fact]
+    public void Premieres_erreurs_avec_leur_ligne_lues_par_pilou()
+    {
+        // Sans la case : les lignes seules (comptées à partir de 1), jamais le texte.
+        var sans = RapportDiagnostics.Lire(Rapport.Compter(Actif, Lignes, false).Json(), 5, out _)!;
+        Assert.Equal(new[] { new ErreurCode(4), new ErreurCode(13) }, sans.Premieres);
+        var avec = RapportDiagnostics.Lire(Rapport.Compter(Actif, Lignes, true).Json(), 5, out _)!;
+        Assert.Equal(new[] { new ErreurCode(4, "CS1002: ; attendu"), new ErreurCode(13, "CS0246: 'Foo' introuvable (Foo.cs)") },
+            avec.Premieres);
+        Assert.DoesNotContain("Travail", Rapport.Compter(Actif, Lignes, true).Json());
+    }
+
+    [Fact]
     public void Jeton_et_port()
     {
         const string json = """{ "Bulle": 1, "Connecteurs": { "Api": true, "PortApi": 50001, "JetonApi": "0a1b2c" } }""";

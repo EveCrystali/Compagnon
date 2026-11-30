@@ -13,7 +13,24 @@ export interface Rapport {
   erreurs: number;
   avertissements: number;
   message?: string;
+  // Les trois premières erreurs : ligne (à partir de 1), message seulement si « envoyerMessage » est coché.
+  premieres?: Premiere[];
   ferme?: boolean;
+}
+
+export interface Premiere {
+  ligne: number;
+  message?: string;
+}
+
+export const MaxPremieres = 3;
+
+// Les premières erreurs, dans l'ordre des lignes ; ligne 0-based (VS Code) → 1-based.
+export function premieres(erreurs: { ligne0: number; message: string }[], avecMessage: boolean): Premiere[] {
+  return [...erreurs]
+    .sort((a, b) => a.ligne0 - b.ligne0)
+    .slice(0, MaxPremieres)
+    .map((e) => (avecMessage ? { ligne: e.ligne0 + 1, message: nettoyerMessage(e.message) } : { ligne: e.ligne0 + 1 }));
 }
 
 export interface Acces {
@@ -61,7 +78,8 @@ export function nettoyerMessage(m: string): string {
 
 export function memeRapport(a: Rapport | undefined, b: Rapport): boolean {
   return !!a && a.fichier === b.fichier && a.erreurs === b.erreurs && a.avertissements === b.avertissements
-    && (a.message ?? "") === (b.message ?? "") && !!a.ferme === !!b.ferme;
+    && (a.message ?? "") === (b.message ?? "") && !!a.ferme === !!b.ferme
+    && JSON.stringify(a.premieres ?? []) === JSON.stringify(b.premieres ?? []);
 }
 
 // POST /diagnostics ; résout le code HTTP (0 : Pilou absent). Ne rejette jamais.

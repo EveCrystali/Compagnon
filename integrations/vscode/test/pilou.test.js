@@ -43,3 +43,17 @@ test("POST /diagnostics avec le jeton, Pilou absent sans erreur", async () => {
   await new Promise((r) => serveur.close(r));
   assert.strictEqual(await p.envoyer({ port, jeton: "t" }, r), 0);
 });
+
+test("premières erreurs : triées, trois au plus, lignes à partir de 1, message seulement sur demande", () => {
+  const e = [
+    { ligne0: 40, message: "b" },
+    { ligne0: 2, message: "dans C:\\Users\\a\\Foo.cs" },
+    { ligne0: 9, message: "c" },
+    { ligne0: 80, message: "d" },
+  ];
+  assert.deepStrictEqual(p.premieres(e, false), [{ ligne: 3 }, { ligne: 10 }, { ligne: 41 }]);
+  assert.deepStrictEqual(p.premieres(e, true)[0], { ligne: 3, message: "dans Foo.cs" });
+  const a = { source: "vscode", fichier: "a.ts", erreurs: 1, avertissements: 0, premieres: [{ ligne: 3 }] };
+  assert.ok(p.memeRapport(a, { ...a, premieres: [{ ligne: 3 }] }));
+  assert.ok(!p.memeRapport(a, { ...a, premieres: [{ ligne: 4 }] }));
+});

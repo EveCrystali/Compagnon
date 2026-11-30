@@ -124,6 +124,12 @@ public static class PlanMenu
     {
         ("Complet : toute sa petite vie", "complet"), ("Travail : seulement le travail", "travail"),
     };
+    // Juste sous « Pilou au bureau » : la bulle de travail (TableauBord.cs).
+    public const string TitreBulleTravail = "Bulle au travail";
+    public static readonly IReadOnlyList<(string Nom, bool Valeur)> ChoixBulleTravail = new[]
+    {
+        ("Toujours affichée (sessions, erreurs, messages)", true), ("Comme d'habitude", false),
+    };
     public static readonly IReadOnlyList<(string Nom, string Valeur)> ChoixMusique = new[]
     {
         ("Aucune", "aucune"), ("Discrète", "discrete"), ("Normale", "normale"),

@@ -79,6 +79,9 @@ l'exécution.
 
 - **`fichier`** : le **nom seul**, jamais le chemin (ni le nom de la solution ou du dossier).
   Pilou recoupe de toute façon ce qui suit le dernier `/` ou `\`.
+- **`premieres`** (facultatif) : les trois premières erreurs du fichier, `[{"ligne": 12, "message": "…"}, …]`,
+  lignes comptées à partir de 1 ; `message` seulement si la case ci-dessous est cochée. La bulle de travail les
+  montre (« ⚠ Program.cs:12 »). Un client qui ne l'envoie pas garde le compte seul.
 - **`message`** (facultatif) : seulement si tu coches *Premier message d'erreur* dans l'extension. Les
   chemins absolus qu'il contient (`C:\…\Foo.cs`, `/home/…/util.ts`, `\\serveur\…`) sont réduits au nom
   de fichier, avant l'envoi puis de nouveau par Pilou. Pilou ne l'affiche que si sa propre case est
@@ -94,7 +97,7 @@ Connecteur coupé dans Pilou : l'API répond `202 {"recu":false}` et ne garde ri
 ## Écrire le tien
 
 N'importe quel éditeur peut faire pareil (JetBrains, Vim, un script) : `POST /diagnostics` avec
-`source` (lettres et chiffres), `fichier`, `erreurs`, `avertissements`, éventuellement `message`.
+`source` (lettres et chiffres), `fichier`, `erreurs`, `avertissements`, éventuellement `message` et `premieres`.
 Renvoie l'état quand il change et une fois par minute ; envoie `"ferme": true` en partant.
 
 ## Construire les extensions

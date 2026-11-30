@@ -39,6 +39,10 @@ Ce qu'Antoine a tranché, avec la raison. Avant de revenir sur l'une d'elles, lu
   fait ni bulle ni son et attend dans « En ce moment » et le journal. Plus d'encart au survol : niveau, XP et pièces
   vivent dans le menu du clic droit, en bandeau mince ; la bouderie compte toujours, dite sans chiffre (Antoine,
   30 novembre 2026).
+- Bulle de travail : en mode travail, la bulle reste affichée (réglage « Bulle au travail », activé par défaut) et ne
+  montre que ce qui demande quelque chose : sessions qui attendent puis qui travaillent, premières erreurs du fichier
+  actif, nombre de nouveaux messages (jamais leur contenu), réunion proche ; au plus 8 lignes, « + n » au-delà, une
+  ligne pâle quand rien n'attend ; rien de ludique, aucune animation ni son à la mise à jour (Antoine, 30 novembre 2026).
 
 ## Progression et économie
 

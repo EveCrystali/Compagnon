@@ -42,7 +42,7 @@
         "pilou.envoyerMessage": {
           "type": "boolean",
           "default": false,
-          "description": "Envoyer aussi le premier message d'erreur (chemins retirés, 160 caractères au plus). Pilou ne l'affiche que si sa case « Premier message d'erreur » est cochée."
+          "description": "Envoyer aussi les messages des trois premières erreurs (chemins retirés, 160 caractères au plus). Pilou ne les affiche que si sa case « Premier message d'erreur » est cochée."
         }
       }
     }

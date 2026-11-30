@@ -88,6 +88,13 @@ dans « En ce moment » du menu et dans le journal, sans rafale quand tu reviens
 toi-même (un clic, une entrée du menu) répond toujours. Au survol, sa bulle montre tes sessions et ton activité, comme
 d'habitude ; son niveau, son XP et ses pièces sont en tête du menu.
 
+**La bulle au travail.** En mode travail, sa bulle reste affichée et sert de tableau de bord, sans bouger ni sonner
+quand elle change : d'abord les sessions d'IA qui t'attendent, puis celles qui travaillent ; les premières erreurs du
+fichier ouvert (nom, ligne, et le message si tu l'as permis dans Connecteurs ▸ Éditeurs) ; le nombre de nouveaux mails,
+mentions Discord et notifications GitHub depuis ton dernier clic sur la bulle ; ta prochaine réunion, dans la
+demi-heure. Quand rien n'attend, une seule ligne pâle. Un clic sur la bulle marque les messages comme vus. Pour la
+retrouver comme d'habitude : ◎ Il se montre ▸ Bulle au travail : comme d'habitude.
+
 ## Téléphone, autres PC et amis
 
 Tout est sous **⇄ Amis et appareils ▸**.

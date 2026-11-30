@@ -309,7 +309,9 @@ public sealed class ConnecteurAgenda : Connecteur
             var avant = o.Debut - maintenant;
             if (avant > TimeSpan.Zero && avant <= TimeSpan.FromMinutes(avance) && _prevenus.Add(o.Cle))
                 sortie.Add(new EvenementPilou(Id, "notification", $"▦ Dans {Math.Max(1, (int)Math.Ceiling(avant.TotalMinutes))} min",
-                    Court(o.Titre, 80), 1));
+                    Court(o.Titre, 80), 1, 0,
+                    // L'heure de début seule (bulle de travail, TableauBord.cs) : le titre n'y est jamais repris.
+                    new Dictionary<string, string> { ["debut"] = o.Debut.ToUnixTimeMilliseconds().ToString(CultureInfo.InvariantCulture) }));
             if (o.Debut <= maintenant && maintenant < o.Debut.AddMinutes(2) && _commencees.Add(o.Cle) && inactifMs < 2 * 60_000)
                 sortie.Add(new EvenementPilou(Id, "notification", "▦ C'est l'heure", Court(o.Titre, 80), 0,
                     0, new Dictionary<string, string> { ["quete"] = "agenda:ponctuel" }));

@@ -3,7 +3,7 @@
 // Envoi seulement quand le compte ou le fichier change (750 ms après le dernier changement), et une fois par
 // minute tant que la fenêtre a le focus, pour qu'il sache que l'éditeur est toujours là.
 import * as vscode from "vscode";
-import { Acces, envoyer, lireAcces, memeRapport, nettoyerMessage, nomFichier, Rapport } from "./pilou";
+import { Acces, envoyer, lireAcces, memeRapport, nettoyerMessage, nomFichier, premieres, Rapport } from "./pilou";
 
 const Attente = 750;
 const Battement = 60_000;
@@ -33,10 +33,13 @@ function rapport(): Rapport | undefined {
   const avertissements = diags.filter((d) => d.severity === vscode.DiagnosticSeverity.Warning).length;
   const fichier = ed.document.isUntitled ? "sans titre" : nomFichier(ed.document.fileName);
   const r: Rapport = { source: "vscode", fichier, erreurs: erreurs.length, avertissements };
-  if (reglages().message && erreurs.length > 0) {
+  const avecMessage = reglages().message;
+  if (avecMessage && erreurs.length > 0) {
     const premiere = [...erreurs].sort((a, b) => a.range.start.line - b.range.start.line)[0];
     r.message = nettoyerMessage(premiere.message);
   }
+  if (erreurs.length > 0)
+    r.premieres = premieres(erreurs.map((d) => ({ ligne0: d.range.start.line, message: d.message })), avecMessage);
   return r;
 }
 

@@ -104,6 +104,7 @@ public sealed partial class FenetrePilou
     // Un événement d'un connecteur ou de l'API locale.
     private void Recevoir(EvenementPilou e)
     {
+        _nonLus.Recevoir(e); // bulle de travail : un compte par source, jamais le contenu (TableauBord.cs)
         // Ce qu'un connecteur demande en plus de la bulle : une quête, une tenue prêtée, une fête.
         if (e.Donnee("quete") != "") Signaler(e.Donnee("quete"), 1);
         if (e.Donnee("tenue") != "") PreterTenue(e.Donnee("tenue"), 10_000);
