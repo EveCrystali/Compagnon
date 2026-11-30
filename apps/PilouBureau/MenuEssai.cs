@@ -77,11 +77,13 @@ public sealed partial class FenetrePilou
                 if (dossier is not null) JournalClavier(menu, Path.Combine(dossier, "clavier.txt"));
             }
             menu.Opened += UneFois;
+            if (dossier is not null) JournalSurgissantes(Path.Combine(dossier, "surgissantes.txt"), dossier);
             if (dossier is not null)
                 Apres(300, () =>
                 {
                     Directory.CreateDirectory(dossier);
-                    var c = VersEcran.Transform(new Point(_x, _yPieds - 10 * Scene.PA * K));
+                    // Le milieu de son corps (entre la tête et le sol), en pixels physiques : là où un clic le touche.
+                    var c = _racine.PointToScreen(new Point(TeteX, (TeteY + Placement.SolY) / 2));
                     File.WriteAllText(Path.Combine(dossier, "pilou.txt"), string.Create(CultureInfo.InvariantCulture, $"{c.X:0} {c.Y:0}"));
                 });
             return;
@@ -135,6 +137,58 @@ public sealed partial class FenetrePilou
             if (!menu.IsOpen) t.Stop();
         };
         t.Start();
+    }
+
+    // Essai (mode joueur) : toutes les 200 ms, chaque fenêtre surgissante ouverte (info-bulle, menu, sous-menu) avec ce
+    // qu'elle porte, sa taille en unités WPF, sa taille à l'écran et l'échelle qui en découle (1 = sa propre échelle) ;
+    // une ligne à chaque changement, et un PNG de chaque nouvelle (rien que le contenu de Pilou).
+    private void JournalSurgissantes(string fichier, string dossier)
+    {
+        string avant = "";
+        int n = 0;
+        var vues = new HashSet<Visual>();
+        var t = new DispatcherTimer(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromMilliseconds(200) };
+        t.Tick += (_, _) =>
+        {
+            var lignes = new List<string>();
+            foreach (var r in FenetresDuMenu())
+            {
+
+                string quoi = Contenu(r);
+                var haut = r.PointToScreen(new Point(0, 0));
+                var bas = r.PointToScreen(new Point(r.ActualWidth, r.ActualHeight));
+                double echelle = (bas.X - haut.X) / Math.Max(1, r.ActualWidth) / VisualTreeHelper.GetDpi(this).DpiScaleX;
+                lignes.Add(string.Create(CultureInfo.InvariantCulture,
+                    $"{quoi} {r.ActualWidth:0}x{r.ActualHeight:0} écran {bas.X - haut.X:0}x{bas.Y - haut.Y:0} échelle ×{echelle:0.00}"));
+                if (vues.Add(r))
+                {
+                    var rendu = new RenderTargetBitmap((int)Math.Ceiling(r.ActualWidth), (int)Math.Ceiling(r.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+                    rendu.Render(r);
+                    var png = new PngBitmapEncoder();
+                    png.Frames.Add(BitmapFrame.Create(rendu));
+                    using var flux = File.Create(Path.Combine(dossier, $"surgissante-{n++}-{quoi}.png"));
+                    png.Save(flux);
+                }
+            }
+            var ligne = lignes.Count == 0 ? "aucune" : string.Join(" | ", lignes);
+            if (ligne != avant) File.AppendAllText(fichier, $"{DateTime.Now:HH:mm:ss.f} {ligne}{Environment.NewLine}");
+            avant = ligne;
+        };
+        t.Start();
+    }
+
+    // Ce que porte une fenêtre surgissante : « infobulle », « menu » ou « autre ».
+    private static string Contenu(DependencyObject o)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++)
+        {
+            var c = VisualTreeHelper.GetChild(o, i);
+            if (c is ToolTip) return "infobulle";
+            if (c is System.Windows.Controls.ContextMenu or MenuItem) return "menu";
+            var plus = Contenu(c);
+            if (plus != "autre") return plus;
+        }
+        return o is FrameworkElement { TemplatedParent: MenuItem } ? "menu" : "autre";
     }
 
     private void Apres(double ms, Action faire)
